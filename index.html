@@ -32,7 +32,7 @@ h1,h2,h3,.brand{font-family:"Josefin Sans",Futura,"Century Gothic",sans-serif;le
 .brand span{color:var(--acct,var(--acc))}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut);min-height:44px;display:flex;align-items:center}
-nav .sm{display:none}
+nav br{display:none}
 nav a:hover{color:var(--ink);background:var(--soft)}
 nav a[aria-current=page]{background:var(--acc);color:var(--on)}
 .hero{display:block;width:100%;height:clamp(170px,27vw,320px)}
@@ -161,11 +161,12 @@ footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
 @media(max-width:980px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:minmax(0,1fr)}.ch svg{aspect-ratio:5/2}}
-@media(max-width:600px){.brand{font-size:18px}.top .in{padding-top:8px;gap:4px}nav{width:100%}nav a{padding:8px 10px;font-size:13.5px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
-@media(max-width:600px) and (max-height:700px){.sub{display:none}}
+@media(max-width:600px){.top .in{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:10px}.brand{font-size:21px;margin:0;align-self:center}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}nav a{justify-content:center;text-align:center;padding:7px 6px;font-size:14px;line-height:1.2;border-radius:14px;min-height:50px;background:var(--soft);color:var(--ink)}nav br{display:inline}.hero{width:calc(100% - 2 * max(16px,4vw));margin:14px auto 0;border-radius:16px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
+@media(max-width:600px) and (min-height:621px) and (max-height:760px){.cta{display:none}.sub{margin-bottom:0}}
+@media(max-width:600px) and (max-height:620px){.sub{display:none}}
 @media(max-width:600px) and (max-height:620px){.hello2 .pre{display:none}.sub2{font-size:16px;margin-top:14px}}
 @media(max-width:380px){.stats{font-size:24px}.stats li{grid-template-columns:1.4em minmax(0,1fr)}}
-@media(max-width:380px){nav{justify-content:space-between}nav a{padding:8px 14px;font-size:14px}nav .lg{display:none}nav .sm{display:inline}.pre{font-size:15px}}
+@media(max-width:380px){nav{gap:6px}nav a{padding:7px 4px;font-size:13px}.pre{font-size:15px}}
 #hero,main,footer{transition:opacity .2s ease}
 body.pg-out #hero,body.pg-out main,body.pg-out footer{opacity:0}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -179,9 +180,9 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#home">Vienna <span>in December</span></a>
   <nav aria-label="Pages">
-    <a href="#markets" data-p="markets"><span><span class="lg">Christmas </span>Markets</span></a>
-    <a href="#sights" data-p="sights"><span class="lg">Tourist Places</span><span class="sm">Sights</span></a>
-    <a href="#hiking" data-p="hiking"><span>Hiking<span class="lg"> Places</span></span></a>
+    <a href="#markets" data-p="markets">Christmas<br> Markets</a>
+    <a href="#sights" data-p="sights">Tourist<br> Places</a>
+    <a href="#hiking" data-p="hiking">Hiking/<br>View Points</a>
   </nav>
 </div></header>
 
@@ -199,7 +200,7 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
         <div class="cta">
           <a class="btn p" href="#markets">Christmas Markets</a>
           <a class="btn gh" href="#sights">Tourist Places</a>
-          <a class="btn gh" href="#hiking">Hiking Places</a>
+          <a class="btn gh" href="#hiking">Hiking/View Points</a>
         </div>
       </div>
       <div class="hello2" id="hello2" aria-hidden="true">
@@ -246,7 +247,7 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
       </a>
       <a class="ch ch-h rv" href="#hiking" style="transition-delay:.16s">
         <svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#9cc9b2"/><circle cx="250" cy="40" r="18" fill="#f4fff0"/><path d="M0 110 C70 60 130 60 190 90 C240 115 280 100 320 80 L320 160 L0 160Z" fill="#3f8a65"/><path d="M0 130 C80 105 160 110 220 125 C260 135 290 130 320 120 L320 160 L0 160Z" fill="#1f6b46"/><rect x="118" y="44" width="10" height="34" fill="#0e3a26"/><path d="M110 46 h26 l-4 -8 h-18Z" fill="#0e3a26"/><path d="M60 160 C90 140 110 132 140 128 C170 124 190 116 200 104" fill="none" stroke="#e8ffd9" stroke-width="3" stroke-dasharray="7 6"/><g fill="#0e3a26"><path d="M30 120 l10 -26 l10 26Z"/><path d="M250 112 l9 -24 l9 24Z"/><path d="M272 116 l8 -20 l8 20Z"/></g></svg>
-        <div><h3>Hiking Places</h3><p>Vineyards, forest and lookout towers inside the city, with how to get there and what to expect in winter.</p><span>Open the walks →</span></div>
+        <div><h3>Hiking/View Points</h3><p>Vineyards, forest and lookout towers inside the city, with how to get there and what to expect in winter.</p><span>Open the walks →</span></div>
       </a>
     </div>
 
