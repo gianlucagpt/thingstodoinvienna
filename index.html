@@ -627,7 +627,7 @@ const route=()=>{
   page=pages.includes(h)?h:'home';
   document.body.dataset.page=page;
   pages.forEach(x=>$('v-'+x).hidden=x!==page);
-  hero.hidden=page==='home';
+  hero.toggleAttribute('hidden',page==='home');
   document.querySelectorAll('nav a').forEach(a=>a.dataset.p===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(page==='markets')drawMarkets();
   if(page==='home')requestAnimationFrame(apply);
