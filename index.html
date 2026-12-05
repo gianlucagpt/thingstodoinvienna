@@ -20,7 +20,6 @@
 body[data-page=home]{--acc:#c8102e;--on:#fff;--sky1:#010504;--sky2:#0e2219;--h1:#11281e;--h2:#0a1a13;--city:#020504;--win:#ffd77a;--moon:#fff1cf}
 body[data-page=markets]{--acc:#c8102e;--on:#fff;--sky1:#2b0a14;--sky2:#8a1a2c;--h1:#5a1626;--h2:#3e0f1b;--city:#1f060d;--win:#ffc86b;--moon:#ffe9c2}
 body[data-page=sights]{--acc:#e8a800;--acct:light-dark(#9a6b00,#e8a800);--on:#1b1416;--sky1:#4a2a0c;--sky2:#e3a52a;--h1:#7a4d16;--h2:#563510;--city:#2a1806;--win:#fff2c4;--moon:#fff6dc}
-body[data-page=apartment]{--acc:#2f5fa7;--on:#fff;--sky1:#0b1730;--sky2:#5a84c2;--h1:#2b4d84;--h2:#1e3a66;--city:#091226;--win:#ffe3a3;--moon:#f3f6ff}
 body[data-page=hiking]{--acc:#1f6b46;--on:#fff;--sky1:#0e3529;--sky2:#7fb39a;--h1:#2a6a4f;--h2:#1b4f3a;--city:#0c2a20;--win:#e8ffd9;--moon:#f4fff0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--hh,72px);-webkit-text-size-adjust:100%}
@@ -91,8 +90,19 @@ nav a[aria-current=page]{background:var(--acc);color:var(--on)}
 .ch-m{background:#b30e29}
 .ch-s{background:#e8a800;color:#1b1416}
 .ch-h{background:#1f6b46}
-.ch-a{background:#2f5fa7;margin-top:18px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:stretch}
-.ch-a svg{height:100%;aspect-ratio:auto;min-height:140px}
+.apt{--acc:#2f5fa7;padding-bottom:0}
+.apt h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0}
+.apt .lede{margin:10px 0 24px}
+.how{margin:4px 0 14px;padding:0;list-style:none;counter-reset:h;display:grid;gap:12px}
+.how>li{counter-increment:h;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px}
+.how>li::before{content:counter(h);width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.sym,.gl{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+.sym>span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 5px;font-size:14.5px}
+.sym i{font-style:normal;font-weight:700;font-family:Georgia,"Times New Roman",serif;min-width:26px;height:26px;border-radius:6px;background:#1d2f4f;color:#fff;display:grid;place-items:center;font-size:14px;padding:0 4px}
+.sym i svg{width:15px;height:15px;color:#fff}
+.gl>span{background:var(--soft);border-radius:999px;padding:4px 11px;font-size:14px}
+.gl b{font-weight:600}
+.note{font-size:15px;color:var(--mut)}
 .steps{display:grid;gap:18px;max-width:940px}
 .step{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-areas:"img hd" "img tx";grid-template-rows:auto 1fr;gap:0 28px;align-items:start;border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
 .step>svg{grid-area:img;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px}
@@ -174,12 +184,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
 @media(max-width:980px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:minmax(0,1fr)}.ch svg{aspect-ratio:5/2}.ch-a{display:flex}.ch-a svg{height:auto;aspect-ratio:5/2;min-height:0}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:minmax(0,1fr)}.ch svg{aspect-ratio:5/2}}
 @media(max-width:600px){.step{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"img hd" "tx tx";grid-template-rows:auto auto;gap:16px 16px;padding:16px}.step .hd{align-self:center}.step h3{font-size:23px;margin-bottom:0}.where li{font-size:14.5px}}
 @media(max-width:900px){nav a{font-size:14px;padding:8px 10px}}
 @media(max-width:900px) and (min-height:501px){.top .in{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:10px}.brand{font-size:21px;margin:0;align-self:center}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}nav a{justify-content:center;text-align:center;padding:7px 6px;line-height:1.2;border-radius:14px;background:var(--soft);color:var(--ink)}}
 @media(max-width:600px){nav{gap:6px}nav a{padding:6px 3px;font-size:13px;min-height:50px}nav br{display:inline}.hero{width:calc(100% - 2 * max(16px,4vw));margin:14px auto 0;border-radius:16px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
-@media(max-width:600px) and (min-height:621px) and (max-height:760px){.cta{display:none}.sub{margin-bottom:0}}
+@media(max-width:600px){.cta .gh{display:none}.cta .btn.p{flex:0 1 auto}}
+@media(max-width:600px) and (min-height:621px) and (max-height:760px){.sub{margin-bottom:18px}}
 @media(max-width:600px) and (max-height:620px){.sub{display:none}}
 @media(max-width:600px) and (max-height:620px){.hello2 .pre{display:none}.sub2{font-size:16px;margin-top:14px}}
 @media(max-width:380px){.stats{font-size:24px}.stats li{grid-template-columns:1.4em minmax(0,1fr)}}
@@ -197,10 +208,10 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
 <header class="top" id="top"><div class="in">
   <a class="brand" href="#home">Vienna <span>in December</span></a>
   <nav aria-label="Pages">
+    <a href="#apartment" data-p="apartment">Apartment</a>
     <a href="#markets" data-p="markets">Christmas<br> Markets</a>
     <a href="#sights" data-p="sights">Tourist<br> Places</a>
     <a href="#hiking" data-p="hiking">Hiking/<br>View Points</a>
-    <a href="#apartment" data-p="apartment">Apartment</a>
   </nav>
 </div></header>
 
@@ -216,7 +227,8 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
         <h1 class="big">Christmas in Vienna</h1>
         <p class="sub">A winter guide to every major Christmas market in the city, the historic and iconic landmarks that let you step into Vienna's culture and history, and the walks and viewpoints that show the city at its very best.</p>
         <div class="cta">
-          <a class="btn p" href="#markets">Christmas Markets</a>
+          <a class="btn p" href="#apartment">Apartment instructions</a>
+          <a class="btn gh" href="#markets">Christmas Markets</a>
           <a class="btn gh" href="#sights">Tourist Places</a>
           <a class="btn gh" href="#hiking">Hiking/View Points</a>
         </div>
@@ -228,9 +240,56 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
           <li><b style="color:#ffd36e" id="n-si">18</b> landmarks and sights</li>
           <li><b style="color:#7fd6a4" id="n-hk">15</b> walks and viewpoints</li>
         </ul>
-        <p class="sub2">Live opening hours, entry prices and directions from wherever you are. Keep scrolling to see what is open right now.</p>
+        <p class="sub2">Live opening hours, entry prices and directions from wherever you are. Keep scrolling for the apartment instructions and what is open right now.</p>
       </div>
       <div class="cue" id="cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+    </div>
+  </div>
+
+  <div class="wrap apt" id="apt">
+    <h2 class="rv">Apartment instructions</h2>
+    <p class="lede rv">Where to find what you need and how things work in the apartment.</p>
+    <div class="steps">
+    <article class="step rv">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Washing machine and detergent bottle"><rect width="160" height="160" fill="#e2eaf6"/><rect x="18" y="20" width="90" height="118" rx="10" fill="#fff" stroke="#1d2f4f" stroke-width="4"/><line x1="18" y1="46" x2="108" y2="46" stroke="#1d2f4f" stroke-width="4"/><rect x="28" y="28" width="24" height="10" rx="3" fill="#2f5fa7"/><circle cx="84" cy="33" r="5.5" fill="#1d2f4f"/><circle cx="97" cy="33" r="3" fill="#1d2f4f"/><circle cx="63" cy="91" r="32" fill="#1d2f4f"/><circle cx="63" cy="91" r="25" fill="#9dbbe8"/><path d="M38 94 q6.25 -7 12.5 0 t12.5 0 t12.5 0 t12.5 0 a25 25 0 0 1 -50 0Z" fill="#2f5fa7"/><circle cx="54" cy="81" r="4" fill="#fff" opacity=".85"/><circle cx="66" cy="76" r="2.5" fill="#fff" opacity=".85"/><rect x="26" y="138" width="12" height="6" rx="2" fill="#1d2f4f"/><rect x="88" y="138" width="12" height="6" rx="2" fill="#1d2f4f"/><rect x="124" y="74" width="12" height="9" rx="2" fill="#1d2f4f"/><path d="M118 88 a6 6 0 0 1 6 -6 h12 a6 6 0 0 1 6 6 v46 a6 6 0 0 1 -6 6 h-12 a6 6 0 0 1 -6 -6Z" fill="#ffd36e" stroke="#1d2f4f" stroke-width="4"/><rect x="123" y="100" width="14" height="18" rx="3" fill="#fff"/></svg>
+      <div class="hd"><p class="no">01</p><h3>Washing machine</h3></div>
+      <div class="tx"><p>Washing machines here may work differently from what you know: they heat their own water, the programs are often labelled in German, and a wash can take 1½ to 3 hours.</p>
+        <ol class="how">
+          <li><div><b>Load.</b> Put the laundry in the drum without pressing it down; leave about a hand's width free at the top. Close the door until it clicks.</div></li>
+          <li><div><b>Detergent.</b> Pull out the small drawer at the top and look for these symbols:
+            <span class="sym"><span><i>II</i>Detergent</span><span><i><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="10" cy="5" r="3.2"/><circle cx="15" cy="10" r="3.2"/><circle cx="10" cy="15" r="3.2"/><circle cx="5" cy="10" r="3.2"/></g><circle cx="10" cy="10" r="2.4" fill="#fff"/></svg></i>Softener (not above MAX)</span><span><i>I</i>Pre-wash: leave empty</span></span></div></li>
+          <li><div><b>Program.</b> Turn the dial to a program and a temperature in °C: 30 or 40 °C (86 or 104 °F) for everyday clothes, 60 °C (140 °F) for towels and bed linen.
+            <span class="gl"><span><b>Baumwolle</b> cotton</span><span><b>Pflegeleicht</b> or <b>Synthetik</b> synthetics</span><span><b>Feinwäsche</b> delicates</span><span><b>Wolle</b> wool</span><span><b>Kurz</b> or <b>Schnell</b> quick wash</span><span><b>Spülen</b> rinse</span><span><b>Schleudern</b> spin</span></span></div></li>
+          <li><div><b>Start.</b> Press Start. The door stays locked while the machine runs and for a short moment after it finishes. An <b>Eco 40-60</b> program is the slow, energy-saving one; it can take 3 hours or more.</div></li>
+          <li><div><b>Dry.</b> Hang your laundry on the drying rack (Wäscheständer), see 02.</div></li>
+        </ol>
+        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Detergent and softener:</b> cabinet under the sink in the bathroom</span></li></ul></div>
+    </article>
+    <article class="step rv" style="transition-delay:.06s">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Folding clothes drying rack with a shirt and a towel"><rect width="160" height="160" fill="#e2eaf6"/><g stroke="#1d2f4f" stroke-width="5" stroke-linecap="round"><line x1="46" y1="66" x2="114" y2="142"/><line x1="114" y1="66" x2="46" y2="142"/></g><g stroke="#1d2f4f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 60 L10 94"/><path d="M136 60 L150 94"/><path d="M19 72 L33 72 M14 84 L30 84"/><path d="M141 72 L127 72 M146 84 L130 84"/></g><rect x="22" y="54" width="116" height="10" rx="3" fill="#fff" stroke="#1d2f4f" stroke-width="4"/><path d="M44 64 h30 l11 11 l-7 7 l-5 -4 v32 h-28 v-32 l-5 4 l-7 -7Z" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="3.5" stroke-linejoin="round"/><rect x="94" y="64" width="28" height="44" rx="2" fill="#ffd36e" stroke="#1d2f4f" stroke-width="3.5"/><line x1="94" y1="96" x2="122" y2="96" stroke="#1d2f4f" stroke-width="3"/><path d="M14 94 v12 q0 5 5 5 h6" fill="none" stroke="#9dbbe8" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="hd"><p class="no">02</p><h3>Drying rack (Wäscheständer)</h3></div>
+      <div class="tx"><p>There is a clothes drying rack, in German a <b>Wäscheständer</b>, for your laundry. Unfold it and hang your washing over the bars.</p>
+        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Drying rack:</b> in the bedroom, next to the closet</span></li></ul></div>
+    </article>
+    <article class="step rv">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Trash bin and a tied trash bag"><rect width="160" height="160" fill="#e2eaf6"/><path d="M26 58 h68 l-7 82 h-54Z" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4" stroke-linejoin="round"/><g stroke="#9dbbe8" stroke-width="4" stroke-linecap="round"><line x1="46" y1="72" x2="48" y2="126"/><line x1="60" y1="72" x2="60" y2="126"/><line x1="74" y1="72" x2="72" y2="126"/></g><rect x="20" y="46" width="80" height="13" rx="4" fill="#1d2f4f"/><rect x="49" y="36" width="22" height="10" rx="4" fill="none" stroke="#1d2f4f" stroke-width="4"/><path d="M126 140 c-17 0 -22 -10 -19 -26 c2 -12 9 -20 16 -24 c-5 -3 -6 -10 0 -13 c4 3 8 3 12 0 c6 3 5 10 0 13 c7 4 14 12 16 24 c3 16 -2 26 -19 26Z" fill="#1d2f4f"/><path d="M114 112 c3 -6 7 -9 11 -11" fill="none" stroke="#5d6f90" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="hd"><p class="no">03</p><h3>Trash</h3></div>
+      <div class="tx"><p>When the trash bin is full, you will find new trash bags in the right cabinet under the sink. The trash area is at the back of the building on the ground floor, which in Austria is called the <b>Erdgeschoss</b>.</p>
+        <p class="note">Floors are counted from the Erdgeschoss: the floor above it is the 1st floor (1. Stock). In the elevator the Erdgeschoss is usually the button <b>EG</b> or <b>0</b>.</p>
+        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Trash bags:</b> right cabinet under the sink</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Trash area:</b> Erdgeschoss (ground floor), back of the building. Exit the elevator, go left and through the brown doors.</span></li></ul></div>
+    </article>
+    <article class="step rv" style="transition-delay:.06s">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Wall heating control with a turning wheel"><rect width="160" height="160" fill="#e2eaf6"/><rect x="30" y="16" width="100" height="128" rx="16" fill="#fff" stroke="#1d2f4f" stroke-width="4"/><rect x="44" y="30" width="72" height="30" rx="6" fill="#1d2f4f"/><text x="80" y="52" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="600" fill="#ffd36e">21°C</text><circle cx="80" cy="100" r="26" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4"/><circle cx="80" cy="100" r="17" fill="none" stroke="#9dbbe8" stroke-width="2" stroke-dasharray="3 4"/><line x1="80" y1="79" x2="80" y2="90" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M47 118 A36 36 0 0 0 113 118" fill="none" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/><path d="M113 118 l-9 -1 m9 1 l1 -9" fill="none" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#e0533f" stroke-width="3.5" stroke-linecap="round"><path d="M140 40 q-5 7 0 14 t0 14"/><path d="M150 46 q-5 7 0 14 t0 14"/></g></svg>
+      <div class="hd"><p class="no">04</p><h3>Heating</h3></div>
+      <div class="tx"><p>Set the heating by turning the wheel on the display meter on the wall.</p>
+        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Display meter:</b> on the wall next to / behind the white living room door</span></li></ul></div>
+    </article>
+    <article class="step rv">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Toolbox with a hammer and a screwdriver"><rect width="160" height="160" fill="#e2eaf6"/><line x1="44" y1="78" x2="56" y2="30" stroke="#b67a43" stroke-width="8" stroke-linecap="round"/><rect x="40" y="18" width="34" height="14" rx="3" fill="#1d2f4f" transform="rotate(14 57 25)"/><line x1="112" y1="78" x2="117" y2="44" stroke="#8a94a6" stroke-width="5" stroke-linecap="round"/><rect x="111" y="16" width="14" height="30" rx="5" fill="#ffd36e" stroke="#1d2f4f" stroke-width="3.5" transform="rotate(8 118 31)"/><path d="M62 66 v-12 a6 6 0 0 1 6 -6 h24 a6 6 0 0 1 6 6 v12" fill="none" stroke="#1d2f4f" stroke-width="5"/><rect x="18" y="66" width="124" height="70" rx="9" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4"/><line x1="18" y1="88" x2="142" y2="88" stroke="#1d2f4f" stroke-width="4"/><rect x="70" y="80" width="20" height="16" rx="3" fill="#ffd36e" stroke="#1d2f4f" stroke-width="3.5"/></svg>
+      <div class="hd"><p class="no">05</p><h3>Toolbox</h3></div>
+      <div class="tx"><p>A toolbox with screwdrivers, hammers and other tools is there if you need it.</p>
+        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Toolbox:</b> bottom cabinet of the white shelf</span></li></ul></div>
+    </article>
     </div>
   </div>
 
@@ -268,10 +327,6 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
         <div><h3>Hiking/View Points</h3><p>Vineyards, forest and lookout towers inside the city, with how to get there and what to expect in winter.</p><span>Open the walks →</span></div>
       </a>
     </div>
-    <a class="ch ch-a rv" href="#apartment">
-      <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="160" fill="#244b88"/><g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="2"/><circle cx="90" cy="18" r="1.6"/><circle cx="250" cy="26" r="2"/><circle cx="290" cy="60" r="1.6"/><circle cx="30" cy="90" r="1.6"/></g><rect x="0" y="138" width="320" height="22" fill="#1a3a6c"/><path d="M96 74 L160 30 L224 74Z" fill="#14305c"/><rect x="108" y="72" width="104" height="70" fill="#e9f0fb"/><rect x="146" y="102" width="28" height="40" rx="3" fill="#2f5fa7"/><circle cx="168" cy="122" r="2.5" fill="#ffd36e"/><rect x="120" y="86" width="20" height="18" rx="2" fill="#ffd36e"/><rect x="180" y="86" width="20" height="18" rx="2" fill="#ffd36e"/><path d="M96 74 L160 30 L224 74" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><g transform="rotate(-30 262 112)"><circle cx="246" cy="112" r="13" fill="none" stroke="#ffd36e" stroke-width="6"/><path d="M259 112 h34 v10 m-12 -10 v8" fill="none" stroke="#ffd36e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-      <div><h3>Apartment instructions</h3><p>Washing machine, trash, heating and the toolbox: where to find things in the apartment.</p><span>Open the instructions →</span></div>
-    </a>
 
     <h2 class="rv">The holiday calendar</h2>
     <div class="cal">
@@ -343,40 +398,6 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
     <div><h3>Daylight</h3><p>The sun sets around 16:00 in late December. Start walks by midday and carry a torch or phone light for the way down.</p></div>
     <div><h3>Ice and mud</h3><p>Forest paths can be frozen in the morning and muddy by afternoon. Shoes with grip matter more than distance.</p></div>
     <div><h3>Heurigen</h3><p>Many wine taverns on the northern hills close in winter. Huts near Kahlenberg and Cobenzl usually stay open for a warm drink.</p></div>
-  </div>
-</section>
-<section class="wrap" id="v-apartment" hidden>
-  <div class="head">
-    <div>
-      <h1>Apartment instructions</h1>
-      <p class="lede">Where to find what you need and how things work in the apartment.</p>
-    </div>
-  </div>
-  <div class="steps">
-    <article class="step rv">
-      <svg viewBox="0 0 160 160" role="img" aria-label="Washing machine and detergent bottle"><rect width="160" height="160" fill="#e2eaf6"/><rect x="18" y="20" width="90" height="118" rx="10" fill="#fff" stroke="#1d2f4f" stroke-width="4"/><line x1="18" y1="46" x2="108" y2="46" stroke="#1d2f4f" stroke-width="4"/><rect x="28" y="28" width="24" height="10" rx="3" fill="#2f5fa7"/><circle cx="84" cy="33" r="5.5" fill="#1d2f4f"/><circle cx="97" cy="33" r="3" fill="#1d2f4f"/><circle cx="63" cy="91" r="32" fill="#1d2f4f"/><circle cx="63" cy="91" r="25" fill="#9dbbe8"/><path d="M38 94 q6.25 -7 12.5 0 t12.5 0 t12.5 0 t12.5 0 a25 25 0 0 1 -50 0Z" fill="#2f5fa7"/><circle cx="54" cy="81" r="4" fill="#fff" opacity=".85"/><circle cx="66" cy="76" r="2.5" fill="#fff" opacity=".85"/><rect x="26" y="138" width="12" height="6" rx="2" fill="#1d2f4f"/><rect x="88" y="138" width="12" height="6" rx="2" fill="#1d2f4f"/><rect x="124" y="74" width="12" height="9" rx="2" fill="#1d2f4f"/><path d="M118 88 a6 6 0 0 1 6 -6 h12 a6 6 0 0 1 6 6 v46 a6 6 0 0 1 -6 6 h-12 a6 6 0 0 1 -6 -6Z" fill="#ffd36e" stroke="#1d2f4f" stroke-width="4"/><rect x="123" y="100" width="14" height="18" rx="3" fill="#fff"/></svg>
-      <div class="hd"><p class="no">01</p><h3>Washing machine</h3></div>
-        <div class="tx"><p>Detergent and fabric softener are in the cabinet under the sink in the bathroom.</p>
-        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Bathroom:</b> cabinet under the sink</span></li></ul></div>
-    </article>
-    <article class="step rv" style="transition-delay:.06s">
-      <svg viewBox="0 0 160 160" role="img" aria-label="Trash bin and a tied trash bag"><rect width="160" height="160" fill="#e2eaf6"/><path d="M26 58 h68 l-7 82 h-54Z" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4" stroke-linejoin="round"/><g stroke="#9dbbe8" stroke-width="4" stroke-linecap="round"><line x1="46" y1="72" x2="48" y2="126"/><line x1="60" y1="72" x2="60" y2="126"/><line x1="74" y1="72" x2="72" y2="126"/></g><rect x="20" y="46" width="80" height="13" rx="4" fill="#1d2f4f"/><rect x="49" y="36" width="22" height="10" rx="4" fill="none" stroke="#1d2f4f" stroke-width="4"/><path d="M126 140 c-17 0 -22 -10 -19 -26 c2 -12 9 -20 16 -24 c-5 -3 -6 -10 0 -13 c4 3 8 3 12 0 c6 3 5 10 0 13 c7 4 14 12 16 24 c3 16 -2 26 -19 26Z" fill="#1d2f4f"/><path d="M114 112 c3 -6 7 -9 11 -11" fill="none" stroke="#5d6f90" stroke-width="3" stroke-linecap="round"/></svg>
-      <div class="hd"><p class="no">02</p><h3>Trash</h3></div>
-        <div class="tx"><p>When the trash bin is full, you will find new trash bags in the right cabinet under the sink. The trash area is at the back of the building on the main floor.</p>
-        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Trash bags:</b> right cabinet under the sink</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Trash area:</b> main floor, back of the building. Exit the elevator, go left and through the brown doors.</span></li></ul></div>
-    </article>
-    <article class="step rv">
-      <svg viewBox="0 0 160 160" role="img" aria-label="Wall heating control with a turning wheel"><rect width="160" height="160" fill="#e2eaf6"/><rect x="30" y="16" width="100" height="128" rx="16" fill="#fff" stroke="#1d2f4f" stroke-width="4"/><rect x="44" y="30" width="72" height="30" rx="6" fill="#1d2f4f"/><text x="80" y="52" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="600" fill="#ffd36e">21°C</text><circle cx="80" cy="100" r="26" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4"/><circle cx="80" cy="100" r="17" fill="none" stroke="#9dbbe8" stroke-width="2" stroke-dasharray="3 4"/><line x1="80" y1="79" x2="80" y2="90" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M47 118 A36 36 0 0 0 113 118" fill="none" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/><path d="M113 118 l-9 -1 m9 1 l1 -9" fill="none" stroke="#e0533f" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#e0533f" stroke-width="3.5" stroke-linecap="round"><path d="M140 40 q-5 7 0 14 t0 14"/><path d="M150 46 q-5 7 0 14 t0 14"/></g></svg>
-      <div class="hd"><p class="no">03</p><h3>Heating</h3></div>
-        <div class="tx"><p>Set the heating by turning the wheel on the display meter on the wall.</p>
-        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Display meter:</b> on the wall next to / behind the white living room door</span></li></ul></div>
-    </article>
-    <article class="step rv" style="transition-delay:.06s">
-      <svg viewBox="0 0 160 160" role="img" aria-label="Toolbox with a hammer and a screwdriver"><rect width="160" height="160" fill="#e2eaf6"/><line x1="44" y1="78" x2="56" y2="30" stroke="#b67a43" stroke-width="8" stroke-linecap="round"/><rect x="40" y="18" width="34" height="14" rx="3" fill="#1d2f4f" transform="rotate(14 57 25)"/><line x1="112" y1="78" x2="117" y2="44" stroke="#8a94a6" stroke-width="5" stroke-linecap="round"/><rect x="111" y="16" width="14" height="30" rx="5" fill="#ffd36e" stroke="#1d2f4f" stroke-width="3.5" transform="rotate(8 118 31)"/><path d="M62 66 v-12 a6 6 0 0 1 6 -6 h24 a6 6 0 0 1 6 6 v12" fill="none" stroke="#1d2f4f" stroke-width="5"/><rect x="18" y="66" width="124" height="70" rx="9" fill="#2f5fa7" stroke="#1d2f4f" stroke-width="4"/><line x1="18" y1="88" x2="142" y2="88" stroke="#1d2f4f" stroke-width="4"/><rect x="70" y="80" width="20" height="16" rx="3" fill="#ffd36e" stroke="#1d2f4f" stroke-width="3.5"/></svg>
-      <div class="hd"><p class="no">04</p><h3>Toolbox</h3></div>
-        <div class="tx"><p>A toolbox with screwdrivers, hammers and other tools is there if you need it.</p>
-        <ul class="where"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15Z" fill="currentColor"/><circle cx="8" cy="6.4" r="1.9" fill="#fff"/></svg><span><b>Toolbox:</b> bottom cabinet of the white shelf</span></li></ul></div>
-    </article>
   </div>
 </section>
 </main>
@@ -683,7 +704,7 @@ const apply=()=>{
   cue.style.opacity=(1-clamp(p/.12)).toFixed(3);
 };
 let raf=0;
-const onScroll=()=>{if(raf||page!=='home')return;raf=requestAnimationFrame(()=>{raf=0;apply()})};
+const onScroll=()=>{if(raf||document.body.dataset.page!=='home')return;raf=requestAnimationFrame(()=>{raf=0;apply()})};
 addEventListener('scroll',onScroll,{passive:true});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px');
 const roSky=new ResizeObserver(()=>{SC=scene(sky,true);apply()});
@@ -701,17 +722,19 @@ let page='home';
 const route=()=>{
   const h=location.hash.slice(1);
   page=pages.includes(h)?h:'home';
-  document.body.dataset.page=page;
-  pages.forEach(x=>$('v-'+x).hidden=x!==page);
-  hero.toggleAttribute('hidden',page==='home');
+  const view=page==='apartment'?'home':page;
+  document.body.dataset.page=view;
+  pages.forEach(x=>{const v=$('v-'+x);if(v)v.hidden=x!==view});
+  hero.toggleAttribute('hidden',view==='home');
   document.querySelectorAll('nav a').forEach(a=>a.dataset.p===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(page==='markets')drawMarkets();
-  if(page==='home')requestAnimationFrame(apply);
+  if(view==='home')requestAnimationFrame(apply);
 };
 const B=document.body,mainEl=document.querySelector('main');let navT=0;
 const setNav=p=>document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const enter=()=>{B.classList.remove('pg-out','pg-in');if(RM.matches)return;void B.offsetWidth;B.classList.add('pg-in')};
-const swap=()=>{route();scrollTo({top:0,behavior:'instant'});if(pend){const f=pend;pend=null;requestAnimationFrame(()=>requestAnimationFrame(f))}};
+const toApt=()=>$('apt').scrollIntoView({block:'start',behavior:'instant'});
+const swap=()=>{route();scrollTo({top:0,behavior:'instant'});if(page==='apartment')toApt();if(pend){const f=pend;pend=null;requestAnimationFrame(()=>requestAnimationFrame(f))}};
 const go=()=>{
   clearTimeout(navT);
   if(RM.matches){swap();return}
@@ -736,7 +759,7 @@ const tick=()=>{
   if(page==='markets'&&isToday())drawMarkets();
 };
 $('n-mk').textContent=MK.length;$('n-si').textContent=SI.length;$('n-hk').textContent=HK.length;
-setHH();drawMarkets();drawSights();drawHike();drawHome();route();enter();
+setHH();drawMarkets();drawSights();drawHike();drawHome();route();if(page==='apartment')toApt();enter();
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 }
