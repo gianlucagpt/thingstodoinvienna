@@ -162,7 +162,13 @@ footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 @media(max-width:600px){.brand{font-size:18px}.top .in{padding-top:8px;gap:4px}nav{width:100%}nav a{padding:8px 10px;font-size:13.5px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
 @media(max-width:600px) and (max-height:700px){.sub{display:none}}
 @media(max-width:380px){nav{justify-content:space-between}nav a{padding:8px 14px;font-size:14px}nav .lg{display:none}nav .sm{display:inline}.pre{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.flakes,.cue svg{animation:none}.wl{transition:none}html.js .rv{opacity:1;transform:none;transition:none}.ch,.ch:hover{transition:none;transform:none}.intro{height:auto}.stage{position:relative;top:0}}
+#hero,main,footer{transition:opacity .2s ease}
+body.pg-out #hero,body.pg-out main,body.pg-out footer{opacity:0}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pgfade{from{opacity:0}to{opacity:1}}
+body.pg-in #hero{animation:pgfade .5s ease both}
+body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){#hero,main,footer{transition:none}body.pg-in #hero,body.pg-in main,body.pg-in footer{animation:none}.flakes,.cue svg{animation:none}.wl{transition:none}html.js .rv{opacity:1;transform:none;transition:none}.ch,.ch:hover{transition:none;transform:none}.intro{height:auto}.stage{position:relative;top:0}}
 </style>
 </head>
 <body data-page="home">
@@ -473,6 +479,7 @@ const drawMarkets=()=>{
 };
 dayBox.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel=new Date(presets()[+b.dataset.i][1]);drawMarkets()});
 dayIn.addEventListener('change',()=>{if(dayIn.value){sel=clampS(D(dayIn.value));drawMarkets()}});
+let pend=null;
 const goCard=id=>{const c=$('m-'+id);if(!c)return;document.querySelectorAll('.card.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})};
 $('gantt').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goCard(b.dataset.go)});
 
@@ -531,7 +538,7 @@ const drawHome=()=>{
   $('ls').textContent=os.length+' of '+SI.length+' tourist places open now';
   $('lsn').innerHTML=os.length?os.map(s=>'<a href="#sights">'+s.n.replace(/:.*/,'')+'</a>').join(''):'<span style="color:var(--mut)">None right now.</span>';
 };
-$('lmn').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();sel=clampS(N.d);location.hash='markets';setTimeout(()=>goCard(a.dataset.go),80)});
+$('lmn').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();sel=clampS(N.d);pend=()=>goCard(a.dataset.go);location.hash='markets'});
 
 /* skyline scene */
 const seedR=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -625,7 +632,25 @@ const route=()=>{
   if(page==='markets')drawMarkets();
   if(page==='home')requestAnimationFrame(apply);
 };
-addEventListener('hashchange',()=>{route();scrollTo({top:0,behavior:'instant'})});
+const B=document.body,mainEl=document.querySelector('main');let navT=0;
+const setNav=p=>document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const enter=()=>{B.classList.remove('pg-out','pg-in');if(RM.matches)return;void B.offsetWidth;B.classList.add('pg-in')};
+const swap=()=>{route();scrollTo({top:0,behavior:'instant'});if(pend){const f=pend;pend=null;requestAnimationFrame(()=>requestAnimationFrame(f))}};
+const go=()=>{
+  clearTimeout(navT);
+  if(RM.matches){swap();return}
+  const h=location.hash.slice(1);setNav(pages.includes(h)?h:'home');
+  B.classList.remove('pg-in');B.classList.add('pg-out');
+  navT=setTimeout(()=>{swap();enter()},200);
+};
+mainEl.addEventListener('animationend',e=>{if(e.target===mainEl)B.classList.remove('pg-in')});
+addEventListener('hashchange',go);
+/* a page link to the page already shown: fade back to its top */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const h=a.getAttribute('href').slice(1);if(!pages.includes(h))return;
+  const c=location.hash.slice(1);if((pages.includes(c)?c:'home')===h){e.preventDefault();go()}
+});
 
 /* clock tick */
 const tick=()=>{
@@ -635,7 +660,7 @@ const tick=()=>{
   if(page==='markets'&&isToday())drawMarkets();
 };
 $('big2').textContent=MK.length+' markets, '+SI.length+' sights, '+HK.length+' walks and views';
-setHH();drawMarkets();drawSights();drawHike();drawHome();route();
+setHH();drawMarkets();drawSights();drawHike();drawHome();route();enter();
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 }
