@@ -8,36 +8,96 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday travel guide for holiday guests: calm, warm, precise
-   IDEA a Viennese winter programme booklet: one city skyline, three chapters
-   PICTURE hand-drawn SVG skyline (Wienerwald, Karlskirche, Stephansdom, Riesenrad, Donauturm) with falling snow; markets get a live season chart
-   COLOUR white ground, near-black ink; each chapter owns a field: Vienna red, Schönbrunn yellow, Wienerwald green
+/* VOICE warm holiday welcome for guests, then a precise guide
+   IDEA a Viennese winter programme booklet: a lit skyline on the cover, three chapters inside
+   PICTURE hand-drawn SVG skyline (Wienerwald, Karlskirche, Stephansdom, Riesenrad, Donauturm) that lights up, turns and rises as you scroll; markets get a live season chart
+   COLOUR white ground, near-black ink; cover in evergreen night with gold lights; chapters own Vienna red, Schönbrunn yellow, Wienerwald green
    TYPE Josefin Sans (Secession-era geometry) + Inter
-   LAYOUT sticky tab bar, skyline band ~30%, title + controls, then card grid; phone stacks to one column */
+   LAYOUT cover: pinned full-screen scene, welcome top-left, skyline right/bottom; then live status, chapters, holiday calendar; phone stacks to one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1b1416,#f3eeee);--mut:light-dark(#62595b,#b4abad);--line:light-dark(#e7e1e2,#2f282a);--card:light-dark(#ffffff,#1c1719);--soft:light-dark(#f7f3f3,#221c1e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+body[data-page=home]{--acc:#c8102e;--on:#fff;--sky1:#06120e;--sky2:#28503f;--h1:#1d3b30;--h2:#132b23;--city:#050d0a;--win:#ffcf6b;--moon:#fff1cf}
 body[data-page=markets]{--acc:#c8102e;--on:#fff;--sky1:#2b0a14;--sky2:#8a1a2c;--h1:#5a1626;--h2:#3e0f1b;--city:#1f060d;--win:#ffc86b;--moon:#ffe9c2}
 body[data-page=sights]{--acc:#e8a800;--acct:light-dark(#9a6b00,#e8a800);--on:#1b1416;--sky1:#4a2a0c;--sky2:#e3a52a;--h1:#7a4d16;--h2:#563510;--city:#2a1806;--win:#fff2c4;--moon:#fff6dc}
 body[data-page=hiking]{--acc:#1f6b46;--on:#fff;--sky1:#0e3529;--sky2:#7fb39a;--h1:#2a6a4f;--h2:#1b4f3a;--city:#0c2a20;--win:#e8ffd9;--moon:#f4fff0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:var(--hh,72px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,.brand{font-family:"Josefin Sans",Futura,"Century Gothic",sans-serif;letter-spacing:-.01em;margin:0}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:0 max(16px,4vw);min-height:60px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:700;margin-right:auto;white-space:nowrap}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:0 max(16px,4vw,env(safe-area-inset-left,0px));min-height:60px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:700;margin-right:auto;white-space:nowrap;text-decoration:none}
 .brand span{color:var(--acct,var(--acc))}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut);min-height:44px;display:flex;align-items:center}
+nav .sm{display:none}
 nav a:hover{color:var(--ink);background:var(--soft)}
 nav a[aria-current=page]{background:var(--acc);color:var(--on)}
 .hero{display:block;width:100%;height:clamp(170px,27vw,320px)}
-.flakes{animation:fall 16s linear infinite}
-@keyframes fall{from{transform:translateY(-320px)}to{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.flakes{animation:none}}
-.wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(16px,4vw)}
+.flakes{animation:fall 18s linear infinite}
+@keyframes fall{from{transform:translateY(calc(var(--h) * -1))}to{transform:translateY(0)}}
+.wl{transition:opacity .8s ease}
+/* cover */
+.intro{position:relative;height:calc(230vh - var(--hh,60px));height:calc(230svh - var(--hh,60px))}
+.stage{position:sticky;top:var(--hh,60px);height:calc(100vh - var(--hh,60px));height:calc(100svh - var(--hh,60px));min-height:300px;overflow:hidden;background:var(--sky1)}
+.sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hello,.hello2{position:absolute;left:max(16px,5vw);right:max(16px,5vw);top:clamp(24px,7svh,84px);color:#fff8ee;max-width:760px;will-change:opacity,transform}
+.pre{font-size:17px;margin:0 0 12px;color:#ffd98a;font-weight:500}
+.big{font-size:clamp(44px,7.2vw,104px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.sub{font-size:clamp(16px,1.35vw,19px);max-width:46ch;margin:18px 0 24px;color:#efe6d8}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn.gh{background:rgba(255,255,255,.08);color:#fff8ee;border-color:rgba(255,255,255,.4)}
+.btn.gh:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.hello2{opacity:0;pointer-events:none}
+.big2{font-family:"Josefin Sans",Futura,sans-serif;font-weight:700;font-size:clamp(30px,4.6vw,62px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.hello2 p:last-child{margin:0;color:#efe6d8;font-size:17px}
+.cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#fff8ee;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.cue svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(min-width:901px){.hello,.hello2{max-width:min(46vw,640px)}}
+@media(max-height:560px) and (orientation:landscape){.hello,.hello2{max-width:min(62vw,620px)}}
+@media(max-height:560px){.sub{display:none}.big{font-size:clamp(34px,6vw,56px)}.pre{margin-bottom:6px}.hello,.hello2{top:16px}}
+/* home body */
+.home h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:clamp(40px,6vw,72px) 0 20px;text-wrap:balance}
+.home h2:first-child{margin-top:0}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.live>.clk{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 40px;align-items:center}
+.clk .count{margin:0}
+.live>div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.clock{font-family:"Josefin Sans",Futura,sans-serif;font-weight:700;font-size:clamp(52px,6vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.live h3{font-size:24px;line-height:1.15;margin-bottom:12px}
+.live p{margin:6px 0 0;color:var(--mut)}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.count div{background:var(--soft);border-radius:12px;padding:10px 14px;flex:1 1 8em}
+.count b{display:block;font-family:"Josefin Sans",Futura,sans-serif;font-size:28px;line-height:1.1}
+.count span{font-size:13px;color:var(--mut)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.names a{font-size:13px;text-decoration:none;background:var(--soft);border-radius:999px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px}
+.names a::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.names a:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ch{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;min-height:100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ch:hover{transform:translateY(-4px)}
+.ch svg{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.ch div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ch h3{font-size:28px;line-height:1.05}
+.ch p{margin:0;opacity:.92}
+.ch span{margin-top:auto;padding-top:10px;font-weight:600}
+.ch-m{background:#b30e29}
+.ch-s{background:#e8a800;color:#1b1416}
+.ch-h{background:#1f6b46}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cal div{border-top:3px solid var(--acc);padding-top:12px}
+.cal b{display:block;font-family:"Josefin Sans",Futura,sans-serif;font-size:30px;line-height:1}
+.cal i{font-style:normal;font-size:13px;color:var(--mut)}
+.cal h3{font-size:18px;margin:8px 0 4px}
+.cal p{margin:0;font-size:15px;color:var(--mut)}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+/* guide pages */
+.wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(16px,4vw,env(safe-area-inset-left,0px))}
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;text-wrap:balance}
 .lede{color:var(--mut);margin:12px 0 0;max-width:62ch}
@@ -46,7 +106,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;text-wrap:balance}
 .chip{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=date],input[type=search]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+input[type=date],input[type=search]{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;-webkit-appearance:none;appearance:none}
 input[type=search]{flex:1 1 200px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .season{border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px;margin-bottom:28px;background:var(--soft)}
@@ -62,15 +122,17 @@ input[type=search]{flex:1 1 200px}
 .ticks{position:relative;height:20px;font-size:13px;color:var(--mut)}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:calc(var(--hh,60px) + 20px)}
 .card.hl{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .card h3{font-size:22px;line-height:1.15}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
 .meta b{color:var(--ink);font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
-.pill.on{background:var(--ink);color:var(--bg)}
-.pill.on::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
-.pill.off{border:1px solid var(--line);color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px;align-self:flex-start;background:var(--ink);color:var(--bg);max-width:100%}
+.pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%}
+.pill.on::before{background:#3ddc84}
+.pill.off::before{background:#ff5a5f}
+.pill.unk::before{background:#b7aeb0}
+.kind{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;align-self:flex-start;color:var(--mut)}
 .card p{margin:0}
 .card .k{font-weight:600;font-size:14px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -83,7 +145,7 @@ input[type=search]{flex:1 1 200px}
 .hrs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
 .hrs b{font-size:15px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);white-space:nowrap}
 .btn.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .btn:hover{filter:brightness(.95);border-color:var(--ink)}
 .btn svg{width:18px;height:18px;flex:none}
@@ -93,30 +155,103 @@ input[type=search]{flex:1 1 200px}
 .notes p{margin:0;color:var(--mut)}
 .empty{color:var(--mut);padding:24px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{padding-block:24px}
+footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.brand{font-size:18px}.top .in{padding-top:8px;gap:4px}nav{width:100%}nav a{padding:8px 10px;font-size:13.5px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:980px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:minmax(0,1fr)}.ch svg{aspect-ratio:5/2}}
+@media(max-width:600px){.brand{font-size:18px}.top .in{padding-top:8px;gap:4px}nav{width:100%}nav a{padding:8px 10px;font-size:13.5px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
+@media(max-width:600px) and (max-height:700px){.sub{display:none}}
+@media(max-width:380px){nav{justify-content:space-between}nav a{padding:8px 14px;font-size:14px}nav .lg{display:none}nav .sm{display:inline}.pre{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.flakes,.cue svg{animation:none}.wl{transition:none}html.js .rv{opacity:1;transform:none;transition:none}.ch,.ch:hover{transition:none;transform:none}.intro{height:auto}.stage{position:relative;top:0}}
 </style>
 </head>
-<body data-page="markets">
-<header class="top"><div class="in">
-  <div class="brand">Vienna <span>in December</span></div>
+<body data-page="home">
+<header class="top" id="top"><div class="in">
+  <a class="brand" href="#home">Vienna <span>in December</span></a>
   <nav aria-label="Pages">
-    <a href="#markets" data-p="markets">Christmas Markets</a>
-    <a href="#sights" data-p="sights">Tourist Places</a>
-    <a href="#hiking" data-p="hiking">Hiking Places</a>
+    <a href="#markets" data-p="markets"><span><span class="lg">Christmas </span>Markets</span></a>
+    <a href="#sights" data-p="sights"><span class="lg">Tourist Places</span><span class="sm">Sights</span></a>
+    <a href="#hiking" data-p="hiking"><span>Hiking<span class="lg"> Places</span></span></a>
   </nav>
 </div></header>
 
-<svg class="hero" id="hero" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<svg class="hero" id="hero" aria-hidden="true" hidden></svg>
 
 <main>
-<section class="wrap" id="v-markets">
+<section id="v-home">
+  <div class="intro" id="intro">
+    <div class="stage" id="stage">
+      <svg class="sky" id="sky" aria-hidden="true"></svg>
+      <div class="hello" id="hello">
+        <p class="pre">Frohe Weihnachten, and welcome</p>
+        <h1 class="big">Christmas in Vienna</h1>
+        <p class="sub">A winter guide from your hosts: every Christmas market of 2026, the sights worth your time, and the walks that lead above the rooftops. Directions start from wherever you are.</p>
+        <div class="cta">
+          <a class="btn p" href="#markets">Christmas Markets</a>
+          <a class="btn gh" href="#sights">Tourist Places</a>
+          <a class="btn gh" href="#hiking">Hiking Places</a>
+        </div>
+      </div>
+      <div class="hello2" id="hello2" aria-hidden="true">
+        <p class="big2" id="big2">14 markets, 18 sights, 15 walks and views</p>
+        <p>Keep scrolling to see what is open right now.</p>
+      </div>
+      <div class="cue" id="cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+    </div>
+  </div>
+
+  <div class="wrap home">
+    <h2 class="rv">Right now in Vienna</h2>
+    <div class="live">
+      <div class="rv clk">
+        <div><p style="margin:0 0 6px">Vienna time</p><div class="clock" id="clock">--:--</div><p id="cdate"></p></div>
+        <div class="count" id="cdown"></div>
+      </div>
+      <div class="rv" style="transition-delay:.08s">
+        <h3 id="lm">Christmas markets open now</h3>
+        <p>Tap a name to see its card.</p>
+        <div class="names" id="lmn"></div>
+      </div>
+      <div class="rv" style="transition-delay:.16s">
+        <h3 id="ls">Tourist places open now</h3>
+        <p>Places with unpublished holiday hours are left out.</p>
+        <div class="names" id="lsn"></div>
+      </div>
+    </div>
+
+    <h2 class="rv">Three ways to spend the season</h2>
+    <div class="chapters">
+      <a class="ch ch-m rv" href="#markets">
+        <svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#8f0a20"/><circle cx="270" cy="34" r="16" fill="#ffd98a"/><g fill="#ffcf6b"><circle cx="40" cy="44" r="3"/><circle cx="70" cy="50" r="3"/><circle cx="100" cy="54" r="3"/><circle cx="130" cy="56" r="3"/><circle cx="160" cy="56" r="3"/><circle cx="190" cy="54" r="3"/><circle cx="220" cy="50" r="3"/><circle cx="250" cy="44" r="3"/></g><path d="M30 42 Q160 70 290 42" fill="none" stroke="#5c0614" stroke-width="1.5"/><path d="M70 96 L160 62 L250 96Z" fill="#fff4e6"/><path d="M98 85.5 L160 62 L175 67.5 L113 91Z M145 69.5 L190 86.5 L205 92 L160 75Z" fill="#c8102e"/><rect x="86" y="96" width="148" height="52" fill="#6b3b22"/><rect x="86" y="96" width="148" height="8" fill="#4e2914"/><rect x="96" y="110" width="128" height="22" fill="#2a1408"/><g fill="#ffcf6b"><rect x="104" y="116" width="14" height="10" rx="2"/><rect x="126" y="114" width="10" height="12" rx="2"/><rect x="144" y="117" width="16" height="9" rx="2"/><rect x="168" y="114" width="10" height="12" rx="2"/><rect x="186" y="116" width="14" height="10" rx="2"/><rect x="206" y="115" width="10" height="11" rx="2"/></g><rect x="0" y="148" width="320" height="12" fill="#5c0614"/><path d="M40 148 l14 -40 l14 40Z M262 148 l12 -34 l12 34Z" fill="#0d4a32"/></svg>
+        <div><h3>Christmas Markets</h3><p>All 14 markets of 2026 with live open and closed status, hours for every day of the season, and a season chart.</p><span>Open the markets →</span></div>
+      </a>
+      <a class="ch ch-s rv" href="#sights" style="transition-delay:.08s">
+        <svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#f6c443"/><rect x="0" y="140" width="320" height="20" fill="#c58f00"/><rect x="30" y="70" width="260" height="70" fill="#fff1c9"/><rect x="30" y="62" width="260" height="10" fill="#9a6b00"/><path d="M120 62 L160 34 L200 62Z" fill="#9a6b00"/><rect x="126" y="62" width="68" height="78" fill="#ffe7a3"/><g fill="#9a6b00"><rect x="44" y="82" width="10" height="16"/><rect x="64" y="82" width="10" height="16"/><rect x="84" y="82" width="10" height="16"/><rect x="104" y="82" width="10" height="16"/><rect x="206" y="82" width="10" height="16"/><rect x="226" y="82" width="10" height="16"/><rect x="246" y="82" width="10" height="16"/><rect x="266" y="82" width="10" height="16"/><rect x="44" y="110" width="10" height="16"/><rect x="64" y="110" width="10" height="16"/><rect x="84" y="110" width="10" height="16"/><rect x="104" y="110" width="10" height="16"/><rect x="206" y="110" width="10" height="16"/><rect x="226" y="110" width="10" height="16"/><rect x="246" y="110" width="10" height="16"/><rect x="266" y="110" width="10" height="16"/><rect x="136" y="72" width="6" height="68"/><rect x="157" y="72" width="6" height="68"/><rect x="178" y="72" width="6" height="68"/></g><rect x="148" y="112" width="24" height="28" rx="12" fill="#6b4a00"/></svg>
+        <div><h3>Tourist Places</h3><p>Eighteen of Vienna's best-known places, each with opening hours, live status, entry price and a short history.</p><span>Open the places →</span></div>
+      </a>
+      <a class="ch ch-h rv" href="#hiking" style="transition-delay:.16s">
+        <svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#9cc9b2"/><circle cx="250" cy="40" r="18" fill="#f4fff0"/><path d="M0 110 C70 60 130 60 190 90 C240 115 280 100 320 80 L320 160 L0 160Z" fill="#3f8a65"/><path d="M0 130 C80 105 160 110 220 125 C260 135 290 130 320 120 L320 160 L0 160Z" fill="#1f6b46"/><rect x="118" y="44" width="10" height="34" fill="#0e3a26"/><path d="M110 46 h26 l-4 -8 h-18Z" fill="#0e3a26"/><path d="M60 160 C90 140 110 132 140 128 C170 124 190 116 200 104" fill="none" stroke="#e8ffd9" stroke-width="3" stroke-dasharray="7 6"/><g fill="#0e3a26"><path d="M30 120 l10 -26 l10 26Z"/><path d="M250 112 l9 -24 l9 24Z"/><path d="M272 116 l8 -20 l8 20Z"/></g></svg>
+        <div><h3>Hiking Places</h3><p>Vineyards, forest and lookout towers inside the city, with how to get there and what to expect in winter.</p><span>Open the walks →</span></div>
+      </a>
+    </div>
+
+    <h2 class="rv">The holiday calendar</h2>
+    <div class="cal">
+      <div class="rv"><b>24 Dec</b><i>Thursday</i><h3>Christmas Eve</h3><p>The main celebration in Austria. Open markets close between 16:00 and 18:30, shops close early and the city is quiet by evening.</p></div>
+      <div class="rv" style="transition-delay:.06s"><b>25 Dec</b><i>Friday</i><h3>Christmas Day</h3><p>Public holiday. Most shops are closed; several markets, the Prater and the zoo are open.</p></div>
+      <div class="rv" style="transition-delay:.12s"><b>26 Dec</b><i>Saturday</i><h3>St. Stephen's Day</h3><p>Public holiday. Last day for the Rathausplatz, Stephansplatz and Maria-Theresien-Platz markets.</p></div>
+      <div class="rv" style="transition-delay:.18s"><b>31 Dec</b><i>Thursday</i><h3>New Year's Eve</h3><p>The free Silvesterpfad fills the old town from 14:00 to 02:00. At midnight the Pummerin bell rings and the Blue Danube waltz plays.</p></div>
+      <div class="rv" style="transition-delay:.24s"><b>1 Jan</b><i>Friday</i><h3>New Year's Day</h3><p>Public holiday. The Vienna Philharmonic's New Year's Concert starts at 11:15 in the Musikverein and is broadcast on TV.</p></div>
+      <div class="rv" style="transition-delay:.3s"><b>6 Jan</b><i>Wednesday</i><h3>Epiphany</h3><p>Public holiday. Last day for the Schönbrunn market, the Prater Wintermarkt and the Rathausplatz ice rink.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="v-markets" hidden>
   <div class="head">
     <div>
       <h1>Christmas markets, winter 2026</h1>
-      <p class="lede">Fourteen markets across Vienna, from the big squares to quiet park villages. Pick a day and every card tells you whether it is open and until when. Directions start from wherever you are standing.</p>
+      <p class="lede">Fourteen markets across Vienna, from the big squares to quiet park villages. Today's cards show whether each market is open right now (Vienna time); pick another day to plan ahead. Directions start from wherever you are standing.</p>
     </div>
     <div class="ctl" role="group" aria-label="Choose a day">
       <label for="day">Show what is open on</label>
@@ -131,10 +266,10 @@ footer .wrap{padding-block:24px}
   </div>
   <div class="grid" id="mk"></div>
   <div class="notes">
-    <div><h3>24 December</h3><p>Christmas Eve is the main celebration in Austria. Markets that are open close early in the afternoon, shops close around 14:00 and the city goes quiet by evening.</p></div>
-    <div><h3>25 and 26 December</h3><p>Public holidays. Most shops are closed; supermarkets at big train stations stay open. Several markets are still running on both days.</p></div>
+    <div><h3>24 December</h3><p>Christmas Eve is the main celebration in Austria. Markets that are open close early in the afternoon, shops close early and the city goes quiet by evening.</p></div>
+    <div><h3>25 and 26 December</h3><p>Public holidays. Most shops are closed. Several markets are still running on both days.</p></div>
     <div><h3>After Christmas</h3><p>Schönbrunn (10:00–19:00 from 25 Dec) and the Prater Wintermarkt both run until 6 January. Belvedere stays open to 31 December. The Rathausplatz ice rink runs until 6 January.</p></div>
-    <div><h3>New Year's Eve</h3><p>The Silvesterpfad turns the old town into a party trail with stages and punch stalls. At midnight the Pummerin bell of St. Stephen's rings in the year and the radio plays the Blue Danube waltz.</p></div>
+    <div><h3>New Year's Eve</h3><p>The free Silvesterpfad turns the old town into a party trail from 14:00 to 02:00. At midnight the Pummerin bell of St. Stephen's rings in the year and the Blue Danube waltz plays.</p></div>
   </div>
 </section>
 
@@ -142,7 +277,7 @@ footer .wrap{padding-block:24px}
   <div class="head">
     <div>
       <h1>Tourist places worth a December visit</h1>
-      <p class="lede">Eighteen of the most visited places in Vienna, with opening hours, what entry costs and a short history so you know the story before you arrive. Prices are adult tickets.</p>
+      <p class="lede">Eighteen of the most visited places in Vienna, with opening hours, live open or closed status (Vienna time), what entry costs and a short history so you know the story before you arrive. Prices are adult tickets.</p>
     </div>
     <div class="ctl" role="group" aria-label="Filter places">
       <label for="q">Filter</label>
@@ -151,7 +286,7 @@ footer .wrap{padding-block:24px}
     </div>
   </div>
   <div class="grid" id="sg"></div>
-  <p class="empty" id="se" hidden>Nothing matches that search.</p>
+  <p class="empty" id="se" hidden>Nothing matches that filter.</p>
 </section>
 
 <section class="wrap" id="v-hiking" hidden>
@@ -174,10 +309,11 @@ footer .wrap{padding-block:24px}
 </section>
 </main>
 
-<footer><div class="wrap">Dates, hours and prices were checked in December 2026 against organisers' and city listings. Where sources disagree or a time was not published, the card says so. Hours can change at short notice, especially from 24 December to 1 January. Public transport: buy tickets in the WienMobil app or at station machines; a 24, 48 or 72-hour pass pays off after a few rides.</div></footer>
+<footer><div class="wrap">Dates, hours and prices were checked in December 2026 against organisers' and city listings. Open and closed status uses Vienna time. Where sources disagree or a time was not published, the card says so. Hours can change at short notice, especially from 24 December to 1 January. Public transport: buy tickets in the WienMobil app or at station machines; a 24, 48 or 72-hour pass pays off after a few rides.</div></footer>
 
 <script>
 {
+document.documentElement.classList.add('js');
 const A=x=>Array(7).fill(x);
 const W=(d,e)=>[e,d,d,d,d,d,e];
 const MK=[
@@ -236,113 +372,272 @@ const HK=[
 const SH={rathaus:'Rathausplatz',schoen:'Schönbrunn',stephan:'Stephansplatz',freyung:'Freyung',amhof:'Am Hof',karl:'Karlsplatz',mtp:'Maria-Theresien-Platz',belv:'Belvedere',spittel:'Spittelberg',akh:'Altes AKH',prater:'Prater Wintermarkt',tuerk:'Türkenschanzpark',hirsch:'Hirschstetten',boehm:'Böhmischer Prater'};
 const HKT={view:'Viewpoints',trail:'Trails',park:'Forests & parks',trip:'Day trip'};
 
+const A7=A;
+const SCH={
+'Schönbrunn Palace':{w:A7('08:30–17:00'),sp:{'2026-12-25':'08:30–17:30','2026-12-26':'08:30–17:30'},hol:'08:30–17:00',vr:['2026-11-03','2027-03-31']},
+'St. Stephen\'s Cathedral':{w:['13:00–16:30','09:00–11:30, 13:00–16:30','09:00–11:30, 13:00–16:30','09:00–11:30, 13:00–16:30','09:00–11:30, 13:00–16:30','09:00–11:30, 13:00–16:30','09:00–11:30, 13:00–16:30'],sp:{},hol:'13:00–16:30',lbl:'for visits'},
+'Hofburg: Imperial Apartments & Sisi Museum':{w:A7('09:00–17:30'),sp:{'2026-12-24':'?','2026-12-31':'?'},hol:'?'},
+'Belvedere':{w:A7('09:00–18:00'),rng:[['2026-12-19','2027-01-03','09:00–19:00']],sp:{'2026-12-24':'09:00–14:00'},hol:'?'},
+'Kunsthistorisches Museum':{w:['10:00–18:00','10:00–18:00','10:00–18:00','10:00–18:00','10:00–21:00','10:00–18:00','10:00–18:00'],sp:{'2026-12-24':'10:00–15:00','2026-12-31':'10:00–21:00'},hol:'?',vr:['2026-12-01','2026-12-31']},
+'Vienna State Opera':{vary:'Tour times change daily'},
+'Spanish Riding School':{vary:'Check the morning exercise calendar'},
+'Prater & Giant Ferris Wheel':{w:A7('10:00–22:15'),sp:{'2026-12-24':'10:00–16:45','2026-12-31':'10:00–02:00'},hol:'10:00–22:15',vr:['2026-11-21','2026-12-31'],lbl:'Riesenrad'},
+'Albertina':{w:['10:00–18:00','10:00–18:00','10:00–18:00','10:00–21:00','10:00–18:00','10:00–21:00','10:00–18:00'],sp:{'2026-12-24':'10:00–14:00','2026-12-25':'10:00–21:00'},hol:'?'},
+'Naschmarkt':{w:[null,'06:00–19:30','06:00–19:30','06:00–19:30','06:00–19:30','06:00–19:30','06:00–18:00'],sp:{'2026-12-24':'?','2026-12-31':'?'},hol:null,ct:'Stalls closed today; restaurants 9:00–21:00',lbl:'stalls'},
+'Hundertwasserhaus':{always:'Viewable from the street any time'},
+'Karlskirche':{w:['12:00–19:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00'],sp:{},hol:'12:00–19:00'},
+'MuseumsQuartier':{always:'Courtyards open any time'},
+'Schönbrunn Zoo':{w:A7('09:00–16:30'),sp:{},hol:'09:00–16:30',vr:['2026-12-01','2027-01-31']},
+'Graben & Kohlmarkt':{always:'Public streets, open any time'},
+'Café Central':{w:['10:00–22:00','08:00–22:00','08:00–22:00','08:00–22:00','08:00–22:00','08:00–22:00','08:00–22:00'],sp:{'2026-12-24':'?','2026-12-31':'?'},hol:'10:00–22:00'},
+'Danube Tower':{w:A7('10:00–22:00'),sp:{'2026-12-24':null,'2026-12-31':'10:00–18:00'},hol:'?'},
+'Natural History Museum':{w:['09:00–18:00','09:00–18:00',null,'09:00–20:00','09:00–18:00','09:00–18:00','09:00–18:00'],sp:{'2026-12-24':'09:00–15:00','2026-12-25':null},hol:'?'}
+};
+
+const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fm=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const fw=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const HOL=new Set(['2026-12-08','2026-12-25','2026-12-26','2027-01-01','2027-01-06']);
-const S0=D('2026-11-06'),S1=D('2027-01-07');
+const S0=D('2026-11-06'),S1=D('2027-01-07'),SEND=D('2027-01-06');
 const pct=d=>(d-S0)/(S1-S0)*100;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 const enc=encodeURIComponent;
 const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const ext='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const acts=(q,u)=>'<div class="acts"><a class="btn p" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+enc(q)+'&travelmode=transit">'+pin+'Directions</a>'+(apple?'<a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr='+enc(q)+'&dirflg=r">Apple Maps</a>':'')+(u?'<a class="btn" target="_blank" rel="noopener" href="'+u+'">'+ext+'Website</a>':'')+'</div>';
 
+/* Vienna time */
+const vnow=()=>{
+  try{const o={};for(const p of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))o[p.type]=p.value;
+    return{d:new Date(+o.year,+o.month-1,+o.day),m:(+o.hour%24)*60+ +o.minute}}
+  catch(e){const n=new Date();return{d:new Date(n.getFullYear(),n.getMonth(),n.getDate()),m:n.getHours()*60+n.getMinutes()}}
+};
+const tm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const ranges=h=>String(h||'').split(',').map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}–\d{1,2}:\d{2}$/.test(x)).map(x=>{const[a,b]=x.split('–').map(tm);return[a,b<=a?b+1440:b]});
+/* day result: {k:'h',h} | {k:'closed',t} | {k:'unk',t} | {k:'always',t} */
+const live=(f,now)=>{
+  const y=new Date(now.d);y.setDate(y.getDate()-1);
+  const ry=f(y);
+  if(ry.k==='h')for(const[a,b]of ranges(ry.h))if(b>1440&&now.m+1440<b)return{c:'on',t:'Open now · until '+hm(b)};
+  const r=f(now.d);
+  if(r.k==='always')return{c:'on',t:r.t};
+  if(r.k!=='h')return{c:r.k==='closed'?'off':'unk',t:r.t};
+  if(/^from /.test(r.h)){const a=tm(r.h.slice(5));return now.m>=a?{c:'on',t:'Open now · since '+r.h.slice(5)+', closing time not published'}:{c:'off',t:'Closed now · opens '+r.h.slice(5)}}
+  const rs=ranges(r.h);
+  for(const[a,b]of rs)if(now.m>=a&&now.m<b)return{c:'on',t:'Open now · until '+hm(b)};
+  const nx=rs.find(([a])=>now.m<a);
+  if(nx)return{c:'off',t:'Closed now · opens '+hm(nx[0])};
+  return{c:'off',t:'Closed now · today '+r.h};
+};
+const ahead=r=>r.k==='h'?{c:'on',t:'Open '+r.h}:r.k==='always'?{c:'on',t:r.t}:{c:r.k==='closed'?'off':'unk',t:r.t};
+
 /* markets */
-const today=new Date();today.setHours(0,0,0,0);
-let sel=today<S0?new Date(S0):today>D('2027-01-06')?D('2027-01-06'):new Date(today);
-const status=(m,d)=>{
+const mday=(m,d)=>{
   const s=D(m.s),e=D(m.e),k=key(d),wd=d.getDay();
-  if(d<s)return{o:0,t:'Opens '+fm(s)};
-  if(d>e)return{o:0,t:'Season ended '+fm(e)};
+  if(d<s)return{k:'closed',t:'Opens '+fm(s)};
+  if(d>e)return{k:'closed',t:'Season ended '+fm(e)};
   let h=m.sp[k];
   if(!h){
-    if(m.days&&!m.days.includes(wd)&&!(m.extra||[]).includes(k))return{o:0,t:'Closed on '+d.toLocaleDateString('en-GB',{weekday:'long'})+'s'};
+    if(m.days&&!m.days.includes(wd)&&!(m.extra||[]).includes(k))return{k:'closed',t:'Closed on '+d.toLocaleDateString('en-GB',{weekday:'long'})+'s'};
     h=m.aft&&d>=D(m.aft)?m.ah:(HOL.has(k)&&m.hol?m.hol:m.wk[wd]);
   }
-  return{o:1,t:/^(\d|from)/.test(h)?'Open '+h:'Open, '+h};
+  return /^(\d|from)/.test(h)?{k:'h',h}:{k:'unk',t:'Open, '+h};
 };
-const dayBox=document.getElementById('days'),dayIn=document.getElementById('day');
-const presets=[['Today',today],['24 Dec',D('2026-12-24')],['25 Dec',D('2026-12-25')],['31 Dec',D('2026-12-31')],['1 Jan',D('2027-01-01')]].filter(p=>p[1]>=S0&&p[1]<=D('2027-01-06'));
+const mlive=(m,now)=>live(d=>mday(m,d),now);
+let N=vnow();
+const clampS=d=>d<S0?new Date(S0):d>SEND?new Date(SEND):new Date(d);
+let sel=clampS(N.d);
+const isToday=()=>+sel===+N.d;
+const dayBox=$('days'),dayIn=$('day');
+const presets=()=>[['Today',N.d],['24 Dec',D('2026-12-24')],['25 Dec',D('2026-12-25')],['31 Dec',D('2026-12-31')],['1 Jan',D('2027-01-01')]].filter(p=>p[1]>=S0&&p[1]<=SEND);
+const pill=r=>'<span class="pill '+r.c+'">'+r.t+'</span>';
 const drawMarkets=()=>{
   dayIn.value=key(sel);
-  dayBox.innerHTML=presets.map(([l,d],i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(+d===+sel)+'">'+l+'</button>').join('');
-  const st=MK.map(m=>({m,r:status(m,sel)}));
-  const open=st.filter(x=>x.r.o).length;
-  document.getElementById('sum').textContent=open+' of '+MK.length+' markets open on '+fw(sel)+'. Tap a name to jump to its card.';
+  const ps=presets();
+  dayBox.innerHTML=ps.map(([l,d],i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(+d===+sel)+'">'+l+'</button>').join('');
+  const st=MK.map(m=>({m,r:isToday()?mlive(m,N):ahead(mday(m,sel))}));
+  const open=st.filter(x=>x.r.c==='on').length;
+  $('sum').textContent=isToday()?open+' of '+MK.length+' markets open right now (Vienna time '+hm(N.m)+'). Tap a name to jump to its card.':open+' of '+MK.length+' markets open on '+fw(sel)+'. Tap a name to jump to its card.';
   const months=[['2026-11-15','15 Nov'],['2026-12-01','1 Dec'],['2026-12-15','15 Dec',1],['2026-12-24','24 Dec'],['2027-01-01','1 Jan',1]];
   const L=pct(sel)+pct(new Date(S0.getTime()+864e5))/2;
-  document.getElementById('gantt').innerHTML='<span></span><div class="ticks">'+months.map(([k,l,n])=>'<span'+(n?' class="n"':'')+' style="left:'+pct(D(k))+'%">'+l+'</span>').join('')+'</div>'+
-    st.map(({m,r})=>{const s=D(m.s),e=new Date(D(m.e).getTime()+864e5);return '<button class="nm" data-go="'+m.id+'">'+(SH[m.id]||m.n)+'</button><div class="tr"><div class="bar'+(r.o?' on':'')+'" style="left:'+pct(s)+'%;width:'+(pct(e)-pct(s))+'%"></div><div class="now" style="left:'+L+'%"></div></div>'}).join('');
-  const sorted=[...st].sort((a,b)=>b.r.o-a.r.o);
-  document.getElementById('mk').innerHTML=sorted.map(({m,r})=>'<article class="card" id="m-'+m.id+'"><span class="pill '+(r.o?'on':'off')+'">'+r.t+'</span><h3>'+m.n+'</h3><div class="meta"><span><b>'+m.a+'</b></span><span>'+fm(D(m.s))+' – '+fm(D(m.e))+'</span></div><p>'+m.w+'</p><p class="k">Why go</p><p>'+m.y+'</p><div class="tags">'+m.tg.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="meta"><span><b>Hours</b> '+m.ht+'</span><span><b>Getting there</b> '+m.t+'</span></div>'+acts(m.q,m.u)+'</article>').join('');
+  $('gantt').innerHTML='<span></span><div class="ticks">'+months.map(([k,l,n])=>'<span'+(n?' class="n"':'')+' style="left:'+pct(D(k))+'%">'+l+'</span>').join('')+'</div>'+
+    st.map(({m,r})=>{const s=D(m.s),e=new Date(D(m.e).getTime()+864e5);return '<button class="nm" data-go="'+m.id+'">'+(SH[m.id]||m.n)+'</button><div class="tr"><div class="bar'+(r.c==='on'?' on':'')+'" style="left:'+pct(s)+'%;width:'+(pct(e)-pct(s))+'%"></div><div class="now" style="left:'+L+'%"></div></div>'}).join('');
+  const rank={on:0,unk:1,off:2};
+  const sorted=[...st].sort((a,b)=>rank[a.r.c]-rank[b.r.c]);
+  $('mk').innerHTML=sorted.map(({m,r})=>'<article class="card" id="m-'+m.id+'">'+pill(r)+'<h3>'+m.n+'</h3><div class="meta"><span><b>'+m.a+'</b></span><span>'+fm(D(m.s))+' – '+fm(D(m.e))+'</span></div><p>'+m.w+'</p><p class="k">Why go</p><p>'+m.y+'</p><div class="tags">'+m.tg.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="meta"><span><b>Hours</b> '+m.ht+'</span><span><b>Getting there</b> '+m.t+'</span></div>'+acts(m.q,m.u)+'</article>').join('');
 };
-dayBox.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel=new Date(presets[+b.dataset.i][1]);drawMarkets()});
-dayIn.addEventListener('change',()=>{if(dayIn.value){sel=D(dayIn.value);drawMarkets()}});
-document.getElementById('gantt').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=document.getElementById('m-'+b.dataset.go);document.querySelectorAll('.card.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
+dayBox.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel=new Date(presets()[+b.dataset.i][1]);drawMarkets()});
+dayIn.addEventListener('change',()=>{if(dayIn.value){sel=clampS(D(dayIn.value));drawMarkets()}});
+const goCard=id=>{const c=$('m-'+id);if(!c)return;document.querySelectorAll('.card.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})};
+$('gantt').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goCard(b.dataset.go)});
 
 /* sights */
+const sday=(x,d)=>{
+  const c=SCH[x.n];
+  if(!c)return{k:'unk',t:'Check opening times'};
+  if(c.always)return{k:'always',t:c.always};
+  if(c.vary)return{k:'unk',t:c.vary};
+  const k=key(d),wd=d.getDay();
+  if(c.vr&&(d<D(c.vr[0])||d>D(c.vr[1])))return{k:'unk',t:'Check opening times'};
+  let h;
+  if(k in c.sp)h=c.sp[k];
+  else{const r=(c.rng||[]).find(([a,b])=>d>=D(a)&&d<=D(b));h=r?r[2]:(HOL.has(k)?('hol' in c?c.hol:'?'):c.w[wd])}
+  if(h===null)return{k:'closed',t:c.ct||'Closed today'};
+  if(h==='?')return{k:'unk',t:'Holiday hours not published'};
+  return{k:'h',h};
+};
+const slive=x=>{const r=live(d=>sday(x,d),N),l=(SCH[x.n]||{}).lbl;if(l&&r.c!=='unk'&&!/any time/.test(r.t))r.t=r.t.replace(/^(Open now|Closed now)/,'$1 ('+l+')');return r};
 let sf='all';
-const SF=[['all','All'],['in','Indoors'],['out','Outdoors'],['free','Free']];
-const sfBox=document.getElementById('sf'),qIn=document.getElementById('q');
+const SF=[['all','All'],['now','Open now'],['in','Indoors'],['out','Outdoors'],['free','Free']];
+const sfBox=$('sf'),qIn=$('q');
 const drawSights=()=>{
   sfBox.innerHTML=SF.map(([k,l])=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(sf===k)+'">'+l+'</button>').join('');
   const q=qIn.value.trim().toLowerCase();
-  const list=SI.filter(s=>(sf==='all'||(sf==='free'?/free|no entry/i.test(s.p):s.io===sf))&&(!q||(s.n+s.h+s.a).toLowerCase().includes(q)));
-  document.getElementById('sg').innerHTML=list.map(s=>'<article class="card"><h3>'+s.n+'</h3><div class="meta"><span><b>'+s.a+'</b></span><span>'+(s.io==='in'?'Indoors':'Outdoors')+'</span></div><div class="price"><b>'+s.p+'</b><br>'+s.pn+'</div><div class="hrs"><b>Opening hours</b><br>'+s.o+'</div><p class="k">A little history</p><p>'+s.h+'</p>'+acts(s.q,s.u)+'</article>').join('');
-  document.getElementById('se').hidden=list.length>0;
+  const list=SI.map(s=>({s,r:slive(s)})).filter(({s,r})=>(sf==='all'||(sf==='now'?r.c==='on':sf==='free'?/free|no entry/i.test(s.p):s.io===sf))&&(!q||(s.n+s.h+s.a).toLowerCase().includes(q)));
+  $('sg').innerHTML=list.map(({s,r})=>'<article class="card">'+pill(r)+'<h3>'+s.n+'</h3><div class="meta"><span><b>'+s.a+'</b></span><span>'+(s.io==='in'?'Indoors':'Outdoors')+'</span></div><div class="price"><b>'+s.p+'</b><br>'+s.pn+'</div><div class="hrs"><b>Opening hours</b><br>'+s.o+'</div><p class="k">A little history</p><p>'+s.h+'</p>'+acts(s.q,s.u)+'</article>').join('');
+  $('se').hidden=list.length>0;
 };
 sfBox.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;sf=b.dataset.f;drawSights()});
 qIn.addEventListener('input',drawSights);
 
 /* hiking */
 let hf='all';
-const hfBox=document.getElementById('hf');
+const hfBox=$('hf');
 const drawHike=()=>{
   hfBox.innerHTML=[['all','All'],...Object.entries(HKT)].map(([k,l])=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(hf===k)+'">'+l+'</button>').join('');
-  document.getElementById('hg').innerHTML=HK.filter(h=>hf==='all'||h.k===hf).map(h=>'<article class="card"><span class="pill off">'+{view:'Viewpoint',trail:'Trail',park:'Forest & park',trip:'Day trip'}[h.k]+'</span><h3>'+h.n+'</h3><div class="facts">'+h.f.map(([a,b])=>'<div><b>'+b+'</b>'+a+'</div>').join('')+'</div><p>'+h.w+'</p><div class="meta"><span><b>Getting there</b> '+h.t+'</span><span><b>Winter tip</b> '+h.x+'</span></div>'+acts(h.q,'')+'</article>').join('');
+  $('hg').innerHTML=HK.filter(h=>hf==='all'||h.k===hf).map(h=>'<article class="card"><span class="kind">'+{view:'Viewpoint',trail:'Trail',park:'Forest & park',trip:'Day trip'}[h.k]+'</span><h3>'+h.n+'</h3><div class="facts">'+h.f.map(([a,b])=>'<div><b>'+b+'</b>'+a+'</div>').join('')+'</div><p>'+h.w+'</p><div class="meta"><span><b>Getting there</b> '+h.t+'</span><span><b>Winter tip</b> '+h.x+'</span></div>'+acts(h.q,'')+'</article>').join('');
 };
 hfBox.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;hf=b.dataset.f;drawHike()});
 
-/* skyline */
-const hero=document.getElementById('hero');
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const drawHero=()=>{
-  seed=7;let o='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs><rect width="1200" height="320" fill="url(#sky)"/>';
-  o+='<circle cx="1010" cy="70" r="26" style="fill:var(--moon)" opacity=".9"/>';
-  o+='<path d="M0 190 C120 120 220 110 330 150 C420 180 480 200 560 210 L560 320 L0 320Z" style="fill:var(--h1)"/>';
-  o+='<line x1="190" y1="120" x2="190" y2="70" style="stroke:var(--h1)" stroke-width="4"/><circle cx="190" cy="68" r="3" fill="#ff5a4a"/>';
-  o+='<path d="M0 230 C90 200 200 195 300 215 C380 230 440 240 520 245 L520 320 L0 320Z" style="fill:var(--h2)"/>';
-  let x=300,b='',w='';
-  while(x<1200){const bw=26+rnd()*34,bh=40+rnd()*50,y=320-bh;b+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+1).toFixed(1)+'" height="'+bh.toFixed(1)+'"/>';
-    for(let wy=y+8;wy<312;wy+=12)for(let wx=x+5;wx<x+bw-6;wx+=10)if(rnd()<.28)w+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="4" height="6"/>';x+=bw}
-  o+='<g style="fill:var(--city)">'+b;
-  o+='<path d="M372 320V250h76v70Z M380 250a30 30 0 0 1 60 0Z M406 214h8v12h-8Z"/><rect x="352" y="214" width="12" height="106"/><rect x="456" y="214" width="12" height="106"/><path d="M350 214h16l-8-10Z M454 214h16l-8-10Z"/>';
-  o+='<path d="M520 320V240l60-38 60 38v80Z"/><path d="M612 320V160l14-20 14 20v160Z M618 140l8-100 8 100Z"/>';
-  o+='<path d="M1060 320V150h8v170Z M1048 150h32l-4-14h-24Z M1062 136h4v-50h-4Z"/>';
-  o+='</g>';
-  o+='<path d="M530 236l50-31 50 31" fill="none" style="stroke:var(--win)" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>';
-  const cx=870,cy=200,R=78;let s='';
-  for(let i=0;i<15;i++){const a=i/15*Math.PI*2,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+px.toFixed(1)+'" y2="'+py.toFixed(1)+'"/><rect x="'+(px-6).toFixed(1)+'" y="'+(py-4).toFixed(1)+'" width="12" height="9" rx="2" style="fill:var(--win)"/>'}
-  o+='<g style="stroke:var(--city)" stroke-width="2.5" fill="none"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R-8)+'"/>'+s+'<path d="M'+cx+' '+cy+'L'+(cx-46)+' 320M'+cx+' '+cy+'L'+(cx+46)+' 320" stroke-width="6"/></g>';
-  o+='<g style="fill:var(--win)" opacity=".85">'+w+'</g>';
-  let f='';for(let i=0;i<90;i++){const fx=rnd()*1200,fy=rnd()*320,r=.8+rnd()*1.8;f+='<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+r.toFixed(1)+'"/><circle cx="'+fx.toFixed(1)+'" cy="'+(fy+320).toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
-  o+='<g class="flakes" fill="#fff" opacity=".7">'+f+'</g>';
-  hero.innerHTML=o;
+/* home live block */
+const drawHome=()=>{
+  $('clock').textContent=hm(N.m);
+  $('cdate').textContent=N.d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const days=t=>Math.round((D(t)-N.d)/864e5);
+  const tiles=[];
+  const x=days('2026-12-24'),y=days('2026-12-31');
+  if(x>0)tiles.push([x,x===1?'day to Christmas Eve':'days to Christmas Eve']);else if(x>=-2)tiles.push(['Frohe','Weihnachten, merry Christmas']);
+  if(y>0)tiles.push([y,y===1?'day to New Year\'s Eve':'days to New Year\'s Eve']);else if(y===0)tiles.push(['Tonight','New Year\'s Eve, Silvesterpfad 14:00–02:00']);else tiles.push(['Prosit','Neujahr, happy New Year']);
+  $('cdown').innerHTML=tiles.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('');
+  const om=MK.filter(m=>mlive(m,N).c==='on');
+  $('lm').textContent=om.length+' of '+MK.length+' Christmas markets open now';
+  $('lmn').innerHTML=om.length?om.map(m=>'<a href="#markets" data-go="'+m.id+'">'+(SH[m.id]||m.n)+'</a>').join(''):'<span style="color:var(--mut)">None right now. Check the markets page for today\'s hours.</span>';
+  const os=SI.filter(s=>slive(s).c==='on');
+  $('ls').textContent=os.length+' of '+SI.length+' tourist places open now';
+  $('lsn').innerHTML=os.length?os.map(s=>'<a href="#sights">'+s.n.replace(/:.*/,'')+'</a>').join(''):'<span style="color:var(--mut)">None right now.</span>';
 };
+$('lmn').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();sel=clampS(N.d);location.hash='markets';setTimeout(()=>goCard(a.dataset.go),80)});
+
+/* skyline scene */
+const seedR=s=>()=>(s=s*16807%2147483647)/2147483647;
+const scene=(svg,home)=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return null;
+  const wide=W>900||W>H*1.45;
+  const k=home&&!wide?Math.min(H/560,W/560):Math.min(H/(home?600:320),Math.max(W/1200,W/700));
+  const sx=W/1200,X=x=>(x*sx).toFixed(1),Y=y=>(H-(320-y)*k).toFixed(1),S=v=>(v*k).toFixed(1);
+  const pos=home&&wide?[.5,.65,.81,.95]:home?[.17,.46,.74,.93]:[.34,.52,.725,.887];
+  const rnd=seedR(7);
+  const id=svg.id;
+  let o='<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>'+(home?'<radialGradient id="'+id+'s"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>':'')+'</defs><rect width="'+W+'" height="'+H+'" fill="url(#'+id+'g)"/>';
+  const mx=home&&!wide?W-30-14*k:W*(home?.88:.84),my=home?(wide?H*.2:10+26*k):H*.22;
+  o+='<g class="moon"><circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="'+S(26)+'" style="fill:var(--moon)" opacity=".92"/></g>';
+  o+='<g class="far"><path d="M0 '+Y(190)+' C'+X(120)+' '+Y(120)+' '+X(220)+' '+Y(110)+' '+X(330)+' '+Y(150)+' C'+X(420)+' '+Y(180)+' '+X(480)+' '+Y(200)+' '+X(560)+' '+Y(210)+' L'+X(560)+' '+H+' L0 '+H+'Z" style="fill:var(--h1)"/><line x1="'+X(190)+'" y1="'+Y(122)+'" x2="'+X(190)+'" y2="'+Y(72)+'" style="stroke:var(--h1)" stroke-width="'+S(4)+'"/><circle cx="'+X(190)+'" cy="'+Y(70)+'" r="'+S(3)+'" fill="#ff5a4a"/></g>';
+  o+='<g class="mid"><path d="M0 '+Y(230)+' C'+X(90)+' '+Y(200)+' '+X(200)+' '+Y(195)+' '+X(300)+' '+Y(215)+' C'+X(380)+' '+Y(230)+' '+X(440)+' '+Y(240)+' '+X(520)+' '+Y(245)+' L'+X(520)+' '+H+' L0 '+H+'Z" style="fill:var(--h2)"/></g>';
+  let x=W*.25,b='';const wg=['','','','',''];
+  while(x<W){const bw=(26+rnd()*34)*k,bh=(40+rnd()*50)*k,y=H-bh;b+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+1).toFixed(1)+'" height="'+bh.toFixed(1)+'"/>';
+    for(let wy=y+8*k;wy<H-8*k;wy+=12*k)for(let wx=x+5*k;wx<x+bw-6*k;wx+=10*k)if(rnd()<.3)wg[Math.floor(rnd()*5)]+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="'+S(4)+'" height="'+S(6)+'"/>';x+=bw}
+  const kc=W*pos[0],sc=W*pos[1],rc=W*pos[2],dc=W*pos[3];
+  const P=(cx,pts)=>pts.map(([a,c])=>(cx+a*k).toFixed(1)+' '+(H-c*k).toFixed(1));
+  const R=(cx,a,c,w,h)=>'<rect x="'+(cx+a*k).toFixed(1)+'" y="'+(H-c*k).toFixed(1)+'" width="'+S(w)+'" height="'+S(h)+'"/>';
+  let lm='';
+  lm+=R(kc,-38,70,76,70)+'<path d="M'+(kc-30*k).toFixed(1)+' '+(H-70*k).toFixed(1)+' a'+S(30)+' '+S(30)+' 0 0 1 '+S(60)+' 0Z"/>'+R(kc,-4,106,8,12)+R(kc,-58,106,12,106)+R(kc,46,106,12,106)+'<path d="M'+P(kc,[[-60,106],[-44,106],[-52,116]]).join(' L')+'Z M'+P(kc,[[44,106],[60,106],[52,116]]).join(' L')+'Z"/>';
+  lm+='<path d="M'+P(sc,[[-106,0],[-106,80],[-46,118],[14,80],[14,0]]).join(' L')+'Z"/><path d="M'+P(sc,[[-14,0],[-14,160],[0,180],[14,160],[14,0]]).join(' L')+'Z M'+P(sc,[[-8,180],[0,280],[8,180]]).join(' L')+'Z"/>';
+  lm+='<path d="M'+(dc-4*k).toFixed(1)+' '+H+'V'+(H-170*k).toFixed(1)+'h'+S(8)+'V'+H+'Z M'+P(dc,[[-16,170],[16,170],[12,184],[-12,184]]).join(' L')+'Z"/>'+R(dc,-2,234,4,50);
+  const roof='<path d="M'+P(sc,[[-96,84],[-46,115],[4,84]]).join(' L')+'" fill="none" style="stroke:var(--win)" stroke-width="'+S(2)+'" stroke-dasharray="'+S(6)+' '+S(5)+'" opacity=".55"/>';
+  const cy=H-120*k,RR=78*k;let sp='';
+  for(let i=0;i<15;i++){const a=i/15*Math.PI*2,px=rc+RR*Math.cos(a),py=cy+RR*Math.sin(a);sp+='<line x1="'+rc.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+px.toFixed(1)+'" y2="'+py.toFixed(1)+'"/><rect x="'+(px-6*k).toFixed(1)+'" y="'+(py-4*k).toFixed(1)+'" width="'+S(12)+'" height="'+S(9)+'" rx="'+S(2)+'" style="fill:var(--win)"/>'}
+  const legs='<path d="M'+rc.toFixed(1)+' '+cy.toFixed(1)+'L'+(rc-46*k).toFixed(1)+' '+H+'M'+rc.toFixed(1)+' '+cy.toFixed(1)+'L'+(rc+46*k).toFixed(1)+' '+H+'" style="stroke:var(--city)" stroke-width="'+S(6)+'" fill="none"/>';
+  const wheel='<g class="wheel" style="stroke:var(--city)" stroke-width="'+S(2.5)+'" fill="none"><circle cx="'+rc.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+RR.toFixed(1)+'"/><circle cx="'+rc.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(RR-8*k).toFixed(1)+'"/>'+sp+'</g>';
+  const tipY=H-280*k;
+  const star=home?'<g class="star" opacity="0"><circle cx="'+sc.toFixed(1)+'" cy="'+(tipY-14*k).toFixed(1)+'" r="'+S(46)+'" fill="url(#'+id+'s)"/><path d="M'+sc.toFixed(1)+' '+(tipY-30*k).toFixed(1)+' L'+(sc+4*k).toFixed(1)+' '+(tipY-18*k).toFixed(1)+' L'+(sc+16*k).toFixed(1)+' '+(tipY-14*k).toFixed(1)+' L'+(sc+4*k).toFixed(1)+' '+(tipY-10*k).toFixed(1)+' L'+sc.toFixed(1)+' '+(tipY+2*k).toFixed(1)+' L'+(sc-4*k).toFixed(1)+' '+(tipY-10*k).toFixed(1)+' L'+(sc-16*k).toFixed(1)+' '+(tipY-14*k).toFixed(1)+' L'+(sc-4*k).toFixed(1)+' '+(tipY-18*k).toFixed(1)+'Z" fill="#fff3c4"/></g>':'';
+  const th=[0,.15,.3,.45,.6];
+  o+='<g class="city"><g style="fill:var(--city)">'+b+lm+'</g>'+roof+legs+wheel+wg.map((g,i)=>'<g class="wl" data-t="'+th[i]+'" style="fill:var(--win)" opacity="'+(home?(i?'.12':'.9'):'.85')+'">'+g+'</g>').join('')+star+'</g>';
+  const n=Math.min(170,Math.round(W*H/8000));let f='';
+  for(let i=0;i<n;i++){const fx=rnd()*W,fy=rnd()*H,r=(.8+rnd()*1.8)*Math.max(.8,Math.min(k,1.3));f+='<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+r.toFixed(1)+'"/><circle cx="'+fx.toFixed(1)+'" cy="'+(fy+H).toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
+  o+='<g class="flakes" fill="#fff" opacity=".7" style="--h:'+H+'px">'+f+'</g>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=o;
+  return{k,rc,cy,svg,wide};
+};
+let SC=null;
+const hero=$('hero'),sky=$('sky'),intro=$('intro'),stage=$('stage'),hello=$('hello'),hello2=$('hello2'),cue=$('cue');
+const clamp=v=>v<0?0:v>1?1:v;
+const apply=()=>{
+  if(!SC)return;
+  const r=intro.getBoundingClientRect(),hh=$('top').offsetHeight;
+  const span=intro.offsetHeight-stage.offsetHeight;
+  const p=RM.matches||span<=0?1:clamp((hh-r.top)/span);
+  const {k,rc,cy,svg,wide}=SC,q=1-p;
+  svg.querySelector('.far').setAttribute('transform','translate(0 '+(q*12*k).toFixed(1)+')');
+  svg.querySelector('.mid').setAttribute('transform','translate(0 '+(q*26*k).toFixed(1)+')');
+  svg.querySelector('.city').setAttribute('transform','translate(0 '+(q*46*k).toFixed(1)+')');
+  svg.querySelector('.moon').setAttribute('transform','translate(0 '+(wide?-p*30*k:0).toFixed(1)+')');
+  if(!RM.matches)svg.querySelector('.wheel').setAttribute('transform','rotate('+(p*96).toFixed(1)+' '+rc.toFixed(1)+' '+cy.toFixed(1)+')');
+  svg.querySelectorAll('.wl').forEach(g=>g.setAttribute('opacity',p>=+g.dataset.t?'.9':'.12'));
+  svg.querySelector('.star').setAttribute('opacity',clamp(p*1.6).toFixed(2));
+  if(RM.matches){hello.style.opacity=1;hello.style.transform='none';hello2.style.opacity=0;cue.style.opacity=0;return}
+  hello.style.opacity=(1-clamp((p-.32)/.26)).toFixed(3);
+  hello.style.transform='translateY('+(-p*70).toFixed(1)+'px)';
+  hello.style.visibility=p>.6?'hidden':'visible';
+  const t2=clamp((p-.55)/.25);
+  hello2.style.opacity=t2.toFixed(3);
+  hello2.style.transform='translateY('+((1-t2)*24).toFixed(1)+'px)';
+  cue.style.opacity=(1-clamp(p/.12)).toFixed(3);
+};
+let raf=0;
+const onScroll=()=>{if(raf||page!=='home')return;raf=requestAnimationFrame(()=>{raf=0;apply()})};
+addEventListener('scroll',onScroll,{passive:true});
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px');
+const roSky=new ResizeObserver(()=>{SC=scene(sky,true);apply()});
+const roHero=new ResizeObserver(()=>scene(hero,false));
+const roTop=new ResizeObserver(setHH);
+roSky.observe(sky);roHero.observe(hero);roTop.observe($('top'));
+
+/* reveal on scroll */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
 /* routing */
-const pages=['markets','sights','hiking'];
+const pages=['home','markets','sights','hiking'];
+let page='home';
 const route=()=>{
-  const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):'markets';
-  document.body.dataset.page=p;
-  pages.forEach(x=>document.getElementById('v-'+x).hidden=x!==p);
-  document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const h=location.hash.slice(1);
+  page=pages.includes(h)?h:'home';
+  document.body.dataset.page=page;
+  pages.forEach(x=>$('v-'+x).hidden=x!==page);
+  hero.hidden=page==='home';
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.p===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(page==='markets')drawMarkets();
+  if(page==='home')requestAnimationFrame(apply);
 };
-window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-drawHero();drawMarkets();drawSights();drawHike();route();
+addEventListener('hashchange',()=>{route();scrollTo({top:0,behavior:'instant'})});
+
+/* clock tick */
+const tick=()=>{
+  const prev=N;N=vnow();
+  if(+prev.d!==+N.d&&+sel===+prev.d)sel=clampS(N.d);
+  drawHome();drawSights();
+  if(page==='markets'&&isToday())drawMarkets();
+};
+$('big2').textContent=MK.length+' markets, '+SI.length+' sights, '+HK.length+' walks and views';
+setHH();drawMarkets();drawSights();drawHike();drawHome();route();
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 }
 </script>
 </body>
