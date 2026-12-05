@@ -36,6 +36,8 @@ nav a:hover{color:var(--ink);background:var(--soft)}
 nav a[aria-current=page]{background:var(--acc);color:var(--on)}
 .hero{display:block;width:100%;height:clamp(170px,27vw,320px)}
 .flakes{animation:fall 18s linear infinite}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.5}}
 @keyframes fall{from{transform:translateY(calc(var(--h) * -1))}to{transform:translateY(0)}}
 .wl{transition:opacity .8s ease}
 /* cover */
@@ -205,7 +207,7 @@ body.pg-out #hero,body.pg-out main,body.pg-out footer{opacity:0}
 @keyframes pgfade{from{opacity:0}to{opacity:1}}
 body.pg-in #hero{animation:pgfade .5s ease both}
 body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) both}
-@media(prefers-reduced-motion:reduce){#hero,main,footer{transition:none}body.pg-in #hero,body.pg-in main,body.pg-in footer{animation:none}.flakes,.cue svg{animation:none}.wl{transition:none}html.js .rv{opacity:1;transform:none;transition:none}.ch,.ch:hover{transition:none;transform:none}.intro{height:auto}.stage{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){#hero,main,footer{transition:none}body.pg-in #hero,body.pg-in main,body.pg-in footer{animation:none}.flakes,.tw,.cue svg{animation:none}.wl{transition:none}html.js .rv{opacity:1;transform:none;transition:none}.ch,.ch:hover{transition:none;transform:none}.intro{height:auto}.stage{position:relative;top:0}}
 </style>
 </head>
 <body data-page="home">
@@ -674,6 +676,154 @@ const scene=(svg,home,glow=home)=>{
   svg.innerHTML=o;
   return{k,rc,cy,svg,wide};
 };
+/* page covers: one illustrated scene per guide page */
+const cover=(svg,pg)=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  let k=Math.min(H/320,Math.max(W/1200,W/700));const id=svg.id,rnd=seedR(pg.length*97+5);
+  const F=v=>v.toFixed(1),xy=(cx,a,u)=>F(cx+a*k)+' '+F(H-u*k);
+  const R=(cx,a,u,w,h,at='')=>'<rect x="'+F(cx+a*k)+'" y="'+F(H-(u+h)*k)+'" width="'+F(w*k)+'" height="'+F(h*k)+'"'+at+'/>';
+  const PG=(cx,pts,at='')=>'<path d="M'+pts.map(([a,u])=>xy(cx,a,u)).join(' L')+'Z"'+at+'/>';
+  const C=(cx,a,u,r,at='')=>'<circle cx="'+F(cx+a*k)+'" cy="'+F(H-u*k)+'" r="'+F(r*k)+'"'+at+'/>';
+  const LN=(cx,pts,at)=>'<path d="M'+pts.map(([a,u])=>xy(cx,a,u)).join(' L')+'" fill="none"'+at+'/>';
+  const glow=(x,y,r)=>'<circle cx="'+F(x)+'" cy="'+F(y)+'" r="'+F(r)+'" fill="url(#'+id+'h)"/>';
+  let o='<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>'
+    +'<radialGradient id="'+id+'h"><stop offset="0" stop-color="#fff3c4" stop-opacity=".8"/><stop offset=".4" stop-color="#fff3c4" stop-opacity=".22"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>'
+    +(pg==='sights'?'<pattern id="'+id+'z" width="20" height="18" patternUnits="userSpaceOnUse" patternTransform="scale('+F(k)+')"><rect width="20" height="18" fill="#2f6b4f"/><path d="M0 7 L5 2 L10 7 L15 2 L20 7" fill="none" stroke="#e8b800" stroke-width="3"/><path d="M0 13 L5 8 L10 13 L15 8 L20 13" fill="none" stroke="#f4efe0" stroke-width="2"/><path d="M0 18 L5 13 L10 18 L15 13 L20 18" fill="none" stroke="#173a2c" stroke-width="2"/></pattern>':'')
+    +'</defs><rect width="'+W+'" height="'+H+'" fill="url(#'+id+'g)"/>';
+  let flakes=1;
+  if(pg==='markets'){
+    /* evening market on Rathausplatz: City Hall, the big tree, wooden stalls, string lights */
+    let st='';for(let i=0;i<Math.round(W/26);i++)st+='<circle cx="'+F(rnd()*W)+'" cy="'+F(rnd()*H*.42)+'" r="'+F(.6+rnd()*.8)+'"/>';
+    o+='<g fill="#fff" opacity=".5">'+st+'</g>';
+    o+='<circle cx="'+F(W*.9)+'" cy="'+F(H*.2)+'" r="'+F(24*k)+'" style="fill:var(--moon)" opacity=".92"/>';
+    const cx=W*.5;let rh='';
+    rh+=R(cx,-175,0,350,150);
+    for(let a=-175;a<175;a+=35)rh+=PG(cx,[[a,150],[a+17.5,170],[a+35,150]]);
+    rh+=R(cx,-21,150,42,96)+R(cx,-15,246,30,18)+PG(cx,[[-15,264],[0,300],[15,264]])+R(cx,-1.2,300,2.4,12)+C(cx,0,314,3);
+    [-108,108].forEach(a=>{rh+=R(cx,a-12,150,24,54)+PG(cx,[[a-12,204],[a,234],[a+12,204]])});
+    [-170,170].forEach(a=>{rh+=R(cx,a-9,150,18,30)+PG(cx,[[a-9,180],[a,198],[a+9,180]])});
+    o+='<g style="fill:var(--city)">'+rh+'</g>';
+    let wn='';
+    for(let a=-165;a<160;a+=19){if(a>-30&&a<22)continue;for(const u of [112,132])if(rnd()<.8)wn+=R(cx,a,u,7,12,' rx="'+F(3*k)+'"')}
+    for(const u of [168,192,216])wn+=R(cx,-6,u,12,14,' rx="'+F(6*k)+'"');
+    wn+=C(cx,0,254,6);
+    [-108,108].forEach(a=>wn+=R(cx,a-4,168,8,16,' rx="'+F(4*k)+'"'));
+    o+=glow(cx,H-200*k,90*k)+'<g style="fill:var(--win)" opacity=".92">'+wn+'</g>';
+    const tw=[[],[],[]],tt=[[],[],[]],col=['#ffd36e','#ff7b6b','#fff3d6'],lay=g=>g.map((l,i)=>'<g class="tw" style="animation-delay:'+(-i*.9)+'s" fill="'+col[i]+'">'+l.join('')+'</g>').join('');const bulb=(x,y,r,g=tw)=>g[Math.floor(rnd()*3)].push('<circle cx="'+F(x)+'" cy="'+F(y)+'" r="'+F(r)+'"/>');
+    /* the big tree */
+    const tx=cx-235*k;let tr=R(tx,-7,0,14,44,' fill="#2a1208"');
+    [[38,64,128],[96,52,186],[150,40,240]].forEach(([b,hw,t])=>{tr+=PG(tx,[[-hw,b],[0,t],[hw,b]],' fill="#0d4a32"')+PG(tx,[[0,b],[0,t],[hw,b]],' fill="#0a3b28"')});
+    o+=tr;
+    [[52,56],[78,40],[110,46],[136,32],[164,34],[190,22],[214,16]].forEach(([u,hw])=>{for(let a=-hw;a<=hw;a+=9)bulb(tx+a*k,H-(u+Math.abs(a)*.18)*k,2.3*k,tt)});
+    const sr=13,sp=[];for(let i=0;i<10;i++){const r=i%2?sr*.45:sr,an=-Math.PI/2+i*Math.PI/5;sp.push([r*Math.cos(an),252-r*Math.sin(an)])}
+    o+=lay(tt)+glow(tx,H-250*k,46*k)+PG(tx,sp,' fill="#ffd36e"');
+    /* string lights across the square */
+    const span=290*k,n=Math.max(2,Math.ceil(W/span));let wire='';
+    for(let i=0;i<n;i++){const x0=i*W/n,x1=(i+1)*W/n,y0=H-206*k,sag=24*k;
+      wire+='<path d="M'+F(x0)+' '+F(y0)+' Q'+F((x0+x1)/2)+' '+F(y0+2*sag)+' '+F(x1)+' '+F(y0)+'"/>';
+      const m=Math.max(4,Math.round((x1-x0)/(20*k)));for(let j=1;j<m;j++){const t=j/m,x=x0+(x1-x0)*t,y=y0+2*sag*2*t*(1-t);bulb(x,y+3*k,2.6*k)}}
+    o+='<g fill="none" style="stroke:var(--city)" stroke-width="'+F(1.4*k)+'">'+wire+'</g>';
+    /* wooden stalls */
+    let x=-30*k,s='';const wood=['#6b3b22','#7a4428','#5e321c'];
+    while(x<W){const hw=(58+rnd()*16),c=x+hw*k;
+      s+=R(c,-hw,6,2*hw,64,' fill="'+wood[Math.floor(rnd()*3)]+'"');
+      s+=R(c,-hw+9,20,2*hw-18,34,' fill="#2a1408"')+R(c,-hw+9,20,2*hw-18,34,' fill="#ffb347" opacity=".28"');
+      const gc=['#ffd36e','#c8102e','#e9f0e6','#e8a25a'];for(let a=-hw+14;a<hw-18;a+=11)s+=R(c,a,28,8,6+rnd()*6,' rx="'+F(2*k)+'" fill="'+gc[Math.floor(rnd()*4)]+'"');
+      s+=R(c,-hw+5,16,2*hw-10,6,' fill="#a8683a"');
+      for(let a=-hw,i=0;a<hw;a+=(2*hw)/8,i++)s+=R(c,a,54,2*hw/8,10,' fill="'+(i%2?'#fff4e6':'#c8102e')+'"');
+      s+=PG(c,[[-hw-9,70],[0,104],[hw+9,70]],' fill="#3a1d0f"');
+      s+=LN(c,[[-hw-9,71],[0,105],[hw+9,71]],' stroke="#fff4e6" stroke-width="'+F(5*k)+'" stroke-linejoin="round" stroke-linecap="round"');
+      for(let a=-hw-4;a<=hw+4;a+=10)bulb(c+a*k,H-(70+(1-Math.abs(a)/(hw+9))*34-4)*k,2*k);
+      x+=2*hw*k+14*k}
+    o+=s;
+    o+=R(0,0,-2,W/k+4,8,' style="fill:var(--h2)"')+R(0,0,5,W/k+4,2,' fill="#fff4e6" opacity=".55"');
+    o+=lay(tw);
+  }else if(pg==='sights'){
+    /* Vienna's landmarks at golden hour: Schönbrunn, Karlskirche, St. Stephen's, the Giant Ferris Wheel */
+    flakes=.4;
+    const nar=W/k<1100,hw=nar?Math.max(90,Math.min(215,(W/k-700)/2)):215;
+    const ext=[[-hw,hw],[-112,112],[-78,128],[-82,82]],sumw=ext.reduce((a,[l,r])=>a+r-l,0),cut=nar?.3*hw:0;
+    k=Math.min(k,W/(sumw-cut+56));
+    const gp=(W/k-sumw+cut)/(nar?4:5);let u=nar?-cut:gp;
+    const p=ext.map(([l,r])=>{const c=u-l;u+=r-l+gp;return c*k});
+    const sx=Math.max(p[0],40*k),sy=H*.32;o+=glow(sx,sy,120*k)+'<circle cx="'+F(sx)+'" cy="'+F(sy)+'" r="'+F(30*k)+'" fill="#fff2c4"/>';
+    let fc='';for(let x=0;x<W;){const w=(28+rnd()*36),h=40+rnd()*60;fc+=R(x,0,0,w,h);if(rnd()<.18)fc+=C(x,w/2,h,w*.32);x+=w*k}
+    o+='<g fill="#9b6420" opacity=".5">'+fc+'</g>';
+    /* Riesenrad */
+    const rc=p[3],RR=74,cyu=118;let rw='';
+    rw+=LN(rc,[[-48,0],[0,cyu],[48,0]],' stroke="#6b3a1a" stroke-width="'+F(5*k)+'"');
+    rw+=C(rc,0,cyu,RR,' fill="none" stroke="#6b3a1a" stroke-width="'+F(2.6*k)+'"')+C(rc,0,cyu,RR-7,' fill="none" stroke="#6b3a1a" stroke-width="'+F(1.4*k)+'"');
+    for(let i=0;i<15;i++){const an=i/15*Math.PI*2,ca=Math.cos(an),sa=Math.sin(an);rw+=LN(rc,[[0,cyu],[RR*ca,cyu+RR*sa]],' stroke="#6b3a1a" stroke-width="'+F(1*k)+'"')+R(rc,RR*ca-6,cyu+RR*sa-9,12,9,' rx="'+F(2*k)+'" fill="#c8102e"')}
+    o+=rw;
+    /* St. Stephen's Cathedral */
+    const sc=p[2],stone='#dcc89f',dk='#9c8456';let sd='';
+    sd+=R(sc,-36,0,150,64,' fill="#e6d4aa"');
+    sd+=PG(sc,[[-40,64],[118,64],[104,146],[-26,146]],' fill="url(#'+id+'z)"');
+    sd+=R(sc,96,0,32,150,' fill="'+stone+'"')+'<path d="M'+xy(sc,96,150)+' Q'+xy(sc,112,172)+' '+xy(sc,128,150)+'Z" fill="#4f8f78"/>'+R(sc,110.5,166,3,12,' fill="#4f8f78"');
+    sd+=PG(sc,[[-78,0],[-34,0],[-34,128],[-40,196],[-56,302],[-72,196],[-78,128]],' fill="'+stone+'"');
+    for(const u of [24,62,100,150,186])sd+=R(sc,-60,u,8,u>140?22:18,' rx="'+F(4*k)+'" fill="'+dk+'"');
+    sd+=LN(sc,[[-72,196],[-56,302],[-40,196]],' stroke="'+dk+'" stroke-width="'+F(1.2*k)+'"');
+    for(let a=-30;a<112;a+=18)sd+=R(sc,a,14,7,30,' rx="'+F(3.5*k)+'" fill="'+dk+'"');
+    o+=sd;
+    /* Karlskirche */
+    const kc=p[1],cream='#efe3c6',cu='#4f8f78';let kk='';
+    [-92,92].forEach(a=>{kk+=R(kc,a-20,0,40,80,' fill="'+cream+'"')+PG(kc,[[a-22,80],[a,100],[a+22,80]],' fill="'+cu+'"')});
+    kk+=R(kc,-52,0,104,96,' fill="'+cream+'"')+R(kc,-32,96,64,36,' fill="'+cream+'"');
+    kk+='<path d="M'+xy(kc,-36,132)+' C'+xy(kc,-36,166)+' '+xy(kc,-18,180)+' '+xy(kc,0,180)+' C'+xy(kc,18,180)+' '+xy(kc,36,166)+' '+xy(kc,36,132)+'Z" fill="'+cu+'"/>'+R(kc,-5,178,10,14,' fill="'+cream+'"')+PG(kc,[[-6,192],[0,204],[6,192]],' fill="'+cu+'"');
+    kk+=R(kc,-30,0,60,72,' fill="#e4d4ad"')+PG(kc,[[-36,72],[0,98],[36,72]],' fill="'+cream+'" stroke="#c8b48a" stroke-width="'+F(1.4*k)+'"');
+    for(const a of [-24,-10,4,18])kk+=R(kc,a,0,6,72,' fill="#f7efdc"');
+    [-64,64].forEach(a=>{kk+=R(kc,a-9,0,18,132,' fill="#e6d6b0"');for(let u=12;u<124;u+=16)kk+=LN(kc,[[a-9,u],[a+9,u+9]],' stroke="#b49e70" stroke-width="'+F(1.6*k)+'"');kk+=R(kc,a-12,132,24,6,' fill="'+cream+'"')+'<path d="M'+xy(kc,a-9,138)+' Q'+xy(kc,a,156)+' '+xy(kc,a+9,138)+'Z" fill="'+cu+'"/>'});
+    o+=kk;
+    /* Schönbrunn Palace */
+    const pc=p[0],yl='#f3c64f';let sb='';
+    sb+=R(pc,-hw,0,2*hw,58,' fill="'+yl+'"')+R(pc,-hw-2,58,2*hw+4,5,' fill="#fff1c9"')+R(pc,-hw+3,63,2*hw-6,9,' fill="#8a7a63"');
+    sb+=R(pc,-40,0,80,76,' fill="#f6cf62"')+R(pc,-42,76,84,6,' fill="#fff1c9"');for(let a=-38;a<40;a+=8)sb+=R(pc,a,82,4,5,' fill="#fff1c9"');
+    for(let a=-hw+9;a<hw-12;a+=15){if(a>-46&&a<40)continue;sb+=R(pc,a,12,7,14,' fill="#7a5a12"')+R(pc,a,36,7,12,' fill="#7a5a12"')}
+    for(const a of [-30,-16,-2,12,26])sb+=R(pc,a,12,6,16,' fill="#7a5a12"')+R(pc,a,40,6,14,' fill="#7a5a12"');
+    sb+=R(pc,-8,0,16,10,' rx="'+F(3*k)+'" fill="#6b4a00"');
+    o+=sb;
+    o+=R(0,0,-2,W/k+4,7,' style="fill:var(--h2)"')+R(0,0,4,W/k+4,2,' fill="#fff2c4" opacity=".35"');
+  }else{
+    /* the Vienna Woods: Kahlenberg with church and mast, vineyards, a trail, a lookout tower, the city and the Danube below */
+    flakes=.45;
+    const g=(t,m,s)=>Math.exp(-Math.pow((t-m)/s,2));
+    const hA=t=>58+152*g(t,.2,.2),hR=t=>26+128*g(t,.9,.15),hV=t=>28+92*g(t,.3,.22),hF=t=>16+8*Math.sin(t*9)+10*g(t,.05,.2);
+    const ridge=(f,col,at='')=>{let d='M0 '+H;for(let x=0;x<=W+8;x+=8)d+=' L'+F(x)+' '+F(H-f(x/W)*k);return '<path d="'+d+' L'+F(W+8)+' '+H+'Z" fill="'+col+'"'+at+'/>'};
+    const line=(f,at)=>{let d='';for(let x=0;x<=W+8;x+=8)d+=(d?' L':'M')+F(x)+' '+F(H-f(x/W)*k);return '<path d="'+d+'" fill="none"'+at+'/>'};
+    const sx=W*.8,sy=H*.24;o+=glow(sx,sy,90*k)+'<circle cx="'+F(sx)+'" cy="'+F(sy)+'" r="'+F(24*k)+'" fill="#f4fff0" opacity=".9"/>';
+    o+=ridge(t=>54+6*Math.sin(t*5),'#5e9a80');
+    let cy='';for(let x=W*.47;x<W*.8;){const w=6+rnd()*12,h=8+rnd()*16;cy+=R(x,0,52,w,h);x+=(w+1)*k}
+    const st=W*.6,rr=W*.66,dt=W*.72;
+    cy+=PG(st,[[-5,52],[-5,80],[0,108],[5,80],[5,52]])+C(rr,0,76,12,' fill="none" stroke="#3f6f5c" stroke-width="'+F(1.6*k)+'"')+LN(rr,[[-7,52],[0,76],[7,52]],' stroke="#3f6f5c" stroke-width="'+F(1.6*k)+'"')+R(dt,-1.5,52,3,62)+PG(dt,[[-6,110],[6,110],[4,116],[-4,116]]);
+    o+='<g fill="#3f6f5c">'+cy+'</g>';
+    o+='<path d="M'+F(W*.42)+' '+F(H-48*k)+' C'+F(W*.6)+' '+F(H-40*k)+' '+F(W*.75)+' '+F(H-58*k)+' '+F(W+4)+' '+F(H-50*k)+'" fill="none" stroke="#d9efe6" stroke-width="'+F(4*k)+'" opacity=".8"/>';
+    o+=ridge(hA,'var(--h1)')+line(hA,' stroke="#f4fff0" stroke-width="'+F(2*k)+'" opacity=".45"');
+    const ct=.17,cb=hA(ct)-2,cc=W*ct;
+    o+='<g fill="#0e3a26">'+R(cc,-16,cb,28,15)+PG(cc,[[-18,cb+15],[-2,cb+25],[14,cb+15]])+R(cc,10,cb,10,32)+PG(cc,[[9,cb+32],[15,cb+50],[21,cb+32]])+R(cc,14.3,cb+50,1.4,7)+R(cc,12.6,cb+53.5,4.8,1.4)+'</g>';
+    const mt=W*.24,mb=hA(.24)-2;o+=LN(mt,[[0,mb],[0,mb+96]],' stroke="#0e3a26" stroke-width="'+F(2.4*k)+'"')+LN(mt,[[-7,mb],[0,mb+60],[7,mb]],' stroke="#0e3a26" stroke-width="'+F(1.2*k)+'"')+C(mt,0,mb+98,3.4,' fill="#ff5a4f"');
+    let tr='';const fir=(x,b,s)=>{tr+=PG(x,[[-s*.42,b],[0,b+s],[s*.42,b]],' fill="#0e3a26"')+PG(x,[[-s*.14,b+s*.66],[0,b+s],[s*.14,b+s*.66]],' fill="#f4fff0"')};
+    for(let t=.01;t<.42;t+=.018+rnd()*.02){if(Math.abs(t-ct)<.035||Math.abs(t-.24)<.015)continue;fir(W*t,hA(t)-4-rnd()*10,16+rnd()*12)}
+    o+=tr;
+    o+=ridge(hR,'var(--h2)')+line(hR,' stroke="#f4fff0" stroke-width="'+F(2*k)+'" opacity=".4"');
+    const lt=W*.9,lb=hR(.9)-3;
+    let lw=PG(lt,[[-12,lb],[-10,lb+58],[10,lb+58],[12,lb]])+R(lt,-12,lb+58,24,5)+R(lt,4,lb+58,8,16)+PG(lt,[[3,lb+74],[8,lb+86],[13,lb+74]]);
+    for(let a=-12;a<4;a+=5.4)lw+=R(lt,a,lb+63,3.4,5);
+    o+='<g fill="#0e3a26">'+lw+'</g>'+R(lt,-1.6,lb+34,3.2,8,' fill="#5e9a80"')+R(lt,-1.6,lb+14,3.2,8,' fill="#5e9a80"');
+    tr='';for(let t=.72;t<1.02;t+=.022+rnd()*.02){if(Math.abs(t-.9)<.03)continue;fir(W*t,hR(t)-4-rnd()*8,14+rnd()*10)}o+=tr;
+    o+=ridge(hV,'#3f8a65');
+    let vr='';for(const d of [10,20,30,40,50,60])vr+=line(t=>Math.max(hV(t)-d,hF(t)),'');
+    o+='<g stroke="#2a6e4f" stroke-width="'+F(2.2*k)+'" stroke-dasharray="'+F(3*k)+' '+F(3.5*k)+'" stroke-linecap="round">'+vr+'</g>';
+    o+=ridge(hF,'#1f6b46');
+    o+='<path d="M'+F(W*.44)+' '+H+' C'+F(W*.42)+' '+F(H-14*k)+' '+F(W*.36)+' '+F(H-20*k)+' '+F(W*.33)+' '+F(H-(hV(.33)-38)*k)+' S'+F(W*.29)+' '+F(H-(hV(.3)-8)*k)+' '+F(W*.3)+' '+F(H-(hV(.3)-1)*k)+'" fill="none" stroke="#e8ffd9" stroke-width="'+F(2.6*k)+'" stroke-dasharray="'+F(7*k)+' '+F(6*k)+'" stroke-linecap="round"/>';
+    const sp=W*.5,sb=hF(.5)-2;
+    o+=R(sp,-1.6,sb,3.2,42,' fill="#5a3b1e"')+PG(sp,[[2,sb+30],[26,sb+30],[32,sb+35],[26,sb+40],[2,sb+40]],' fill="#f3ead2"')+PG(sp,[[-2,sb+18],[-26,sb+18],[-32,sb+23],[-26,sb+28],[-2,sb+28]],' fill="#f3ead2"');
+  }
+  const n=Math.round(Math.min(170,W*H/8000)*flakes);let f='';
+  for(let i=0;i<n;i++){const fx=rnd()*W,fy=rnd()*H,r=(.8+rnd()*1.6)*Math.max(.8,Math.min(k,1.3));f+='<circle cx="'+F(fx)+'" cy="'+F(fy)+'" r="'+F(r)+'"/><circle cx="'+F(fx)+'" cy="'+F(fy+H)+'" r="'+F(r)+'"/>'}
+  o+='<g class="flakes" fill="#fff" opacity=".7" style="--h:'+H+'px">'+f+'</g>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=o;
+};
 let SC=null;
 const hero=$('hero'),sky=$('sky'),intro=$('intro'),stage=$('stage'),hello=$('hello'),hello2=$('hello2'),cue=$('cue');
 const clamp=v=>v<0?0:v>1?1:v;
@@ -704,7 +854,7 @@ const onScroll=()=>{if(raf||document.body.dataset.page!=='home')return;raf=reque
 addEventListener('scroll',onScroll,{passive:true});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px');
 const roSky=new ResizeObserver(()=>{SC=scene(sky,true);apply()});
-const roHero=new ResizeObserver(()=>scene(hero,false));
+const roHero=new ResizeObserver(()=>{const v=document.body.dataset.page;if(v!=='home')cover(hero,v)});
 const roTop=new ResizeObserver(setHH);
 roSky.observe(sky);roHero.observe(hero);roTop.observe($('top'));
 
@@ -722,6 +872,7 @@ const route=()=>{
   document.body.dataset.page=view;
   pages.forEach(x=>{const v=$('v-'+x);if(v)v.hidden=x!==view});
   hero.toggleAttribute('hidden',view==='home');
+  if(view!=='home')cover(hero,view);
   document.querySelectorAll('nav a').forEach(a=>a.dataset.p===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(page==='markets')drawMarkets();
   if(view==='home')requestAnimationFrame(apply);
