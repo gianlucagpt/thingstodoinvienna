@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1b1416,#f3eeee);--mut:light-dark(#62595b,#b4abad);--line:light-dark(#e7e1e2,#2f282a);--card:light-dark(#ffffff,#1c1719);--soft:light-dark(#f7f3f3,#221c1e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-body[data-page=home]{--acc:#c8102e;--on:#fff;--sky1:#06120e;--sky2:#28503f;--h1:#1d3b30;--h2:#132b23;--city:#050d0a;--win:#ffcf6b;--moon:#fff1cf}
+body[data-page=home]{--acc:#c8102e;--on:#fff;--sky1:#010504;--sky2:#0e2219;--h1:#11281e;--h2:#0a1a13;--city:#020504;--win:#ffd77a;--moon:#fff1cf}
 body[data-page=markets]{--acc:#c8102e;--on:#fff;--sky1:#2b0a14;--sky2:#8a1a2c;--h1:#5a1626;--h2:#3e0f1b;--city:#1f060d;--win:#ffc86b;--moon:#ffe9c2}
 body[data-page=sights]{--acc:#e8a800;--acct:light-dark(#9a6b00,#e8a800);--on:#1b1416;--sky1:#4a2a0c;--sky2:#e3a52a;--h1:#7a4d16;--h2:#563510;--city:#2a1806;--win:#fff2c4;--moon:#fff6dc}
 body[data-page=hiking]{--acc:#1f6b46;--on:#fff;--sky1:#0e3529;--sky2:#7fb39a;--h1:#2a6a4f;--h2:#1b4f3a;--city:#0c2a20;--win:#e8ffd9;--moon:#f4fff0}
@@ -51,14 +51,16 @@ nav a[aria-current=page]{background:var(--acc);color:var(--on)}
 .btn.gh{background:rgba(255,255,255,.08);color:#fff8ee;border-color:rgba(255,255,255,.4)}
 .btn.gh:hover{background:rgba(255,255,255,.16);border-color:#fff}
 .hello2{opacity:0;pointer-events:none}
-.big2{font-family:"Josefin Sans",Futura,sans-serif;font-weight:700;font-size:clamp(30px,4.6vw,62px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
-.hello2 p:last-child{margin:0;color:#efe6d8;font-size:17px}
+.stats{list-style:none;margin:0;padding:0;font-family:"Josefin Sans",Futura,sans-serif;font-weight:700;font-size:clamp(30px,5vw,78px);line-height:1.08;letter-spacing:-.015em}
+.stats li{display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:baseline}
+.stats b{font-weight:700}
+.sub2{margin:22px 0 0;color:#efe6d8;font-size:clamp(17px,1.55vw,23px);line-height:1.5;max-width:34em}
 .cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#fff8ee;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
 .cue svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-@media(min-width:901px){.hello,.hello2{max-width:min(46vw,640px)}}
-@media(max-height:560px) and (orientation:landscape){.hello,.hello2{max-width:min(62vw,620px)}}
-@media(max-height:560px){.sub{display:none}.big{font-size:clamp(34px,6vw,56px)}.pre{margin-bottom:6px}.hello,.hello2{top:16px}}
+@media(min-width:901px){.hello{max-width:min(46vw,640px)}.hello2{max-width:min(58vw,900px)}}
+@media(max-height:560px) and (orientation:landscape){.hello{max-width:min(62vw,620px)}.hello2{max-width:min(56vw,560px)}}
+@media(max-height:560px){.hello2 .pre{display:none}.stats{font-size:clamp(26px,4.6vw,40px)}.sub2{margin-top:10px;font-size:16px}.sub{display:none}.big{font-size:clamp(34px,6vw,56px)}.pre{margin-bottom:6px}.hello,.hello2{top:16px}}
 /* home body */
 .home h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:clamp(40px,6vw,72px) 0 20px;text-wrap:balance}
 .home h2:first-child{margin-top:0}
@@ -161,6 +163,8 @@ footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.chapters{grid-template-columns:minmax(0,1fr)}.ch svg{aspect-ratio:5/2}}
 @media(max-width:600px){.brand{font-size:18px}.top .in{padding-top:8px;gap:4px}nav{width:100%}nav a{padding:8px 10px;font-size:13.5px}.ticks .n{display:none}.g .nm{font-size:13px;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.live{grid-template-columns:minmax(0,1fr)}.live>.clk{grid-template-columns:minmax(0,1fr)}.cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw)}.cal div{flex:0 0 72%;scroll-snap-align:start}.cta .btn{flex:1 1 auto}}
 @media(max-width:600px) and (max-height:700px){.sub{display:none}}
+@media(max-width:600px) and (max-height:620px){.hello2 .pre{display:none}.sub2{font-size:16px;margin-top:14px}}
+@media(max-width:380px){.stats{font-size:24px}.stats li{grid-template-columns:1.4em minmax(0,1fr)}}
 @media(max-width:380px){nav{justify-content:space-between}nav a{padding:8px 14px;font-size:14px}nav .lg{display:none}nav .sm{display:inline}.pre{font-size:15px}}
 #hero,main,footer{transition:opacity .2s ease}
 body.pg-out #hero,body.pg-out main,body.pg-out footer{opacity:0}
@@ -189,9 +193,9 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
     <div class="stage" id="stage">
       <svg class="sky" id="sky" aria-hidden="true"></svg>
       <div class="hello" id="hello">
-        <p class="pre">Frohe Weihnachten, and welcome</p>
+        <p class="pre">Frohe Weihnachten, and enjoy</p>
         <h1 class="big">Christmas in Vienna</h1>
-        <p class="sub">A winter guide from your hosts: every Christmas market of 2026, the sights worth your time, and the walks that lead above the rooftops. Directions start from wherever you are.</p>
+        <p class="sub">A winter guide to every major Christmas market in the city, the historic and iconic landmarks that let you step into Vienna's culture and history, and the walks and viewpoints that show the city at its very best.</p>
         <div class="cta">
           <a class="btn p" href="#markets">Christmas Markets</a>
           <a class="btn gh" href="#sights">Tourist Places</a>
@@ -199,8 +203,13 @@ body.pg-in main,body.pg-in footer{animation:pgin .55s cubic-bezier(.2,.7,.2,1) b
         </div>
       </div>
       <div class="hello2" id="hello2" aria-hidden="true">
-        <p class="big2" id="big2">14 markets, 18 sights, 15 walks and views</p>
-        <p>Keep scrolling to see what is open right now.</p>
+        <p class="pre">Everything for your stay, in one place</p>
+        <ul class="stats" id="stats">
+          <li><b style="color:#ff6f80" id="n-mk">14</b> Christmas markets</li>
+          <li><b style="color:#ffd36e" id="n-si">18</b> landmarks and sights</li>
+          <li><b style="color:#7fd6a4" id="n-hk">15</b> walks and viewpoints</li>
+        </ul>
+        <p class="sub2">Live opening hours, entry prices and directions from wherever you are. Keep scrolling to see what is open right now.</p>
       </div>
       <div class="cue" id="cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
     </div>
@@ -542,7 +551,7 @@ $('lmn').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!
 
 /* skyline scene */
 const seedR=s=>()=>(s=s*16807%2147483647)/2147483647;
-const scene=(svg,home)=>{
+const scene=(svg,home,glow=home)=>{
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return null;
   const wide=W>900||W>H*1.45;
   const k=home&&!wide?Math.min(H/560,W/560):Math.min(H/(home?600:320),Math.max(W/1200,W/700));
@@ -550,15 +559,25 @@ const scene=(svg,home)=>{
   const pos=home&&wide?[.5,.65,.81,.95]:home?[.17,.46,.74,.93]:[.34,.52,.725,.887];
   const rnd=seedR(7);
   const id=svg.id;
-  let o='<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>'+(home?'<radialGradient id="'+id+'s"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>':'')+'</defs><rect width="'+W+'" height="'+H+'" fill="url(#'+id+'g)"/>';
+  let o='<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>'+(home?'<radialGradient id="'+id+'s"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>':'')+(glow?'<radialGradient id="'+id+'w"><stop offset="0" style="stop-color:var(--win)" stop-opacity=".55"/><stop offset=".45" style="stop-color:var(--win)" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--win)" stop-opacity="0"/></radialGradient>':'')+'</defs><rect width="'+W+'" height="'+H+'" fill="url(#'+id+'g)"/>';
   const mx=home&&!wide?W-30-14*k:W*(home?.88:.84),my=home?(wide?H*.2:10+26*k):H*.22;
   o+='<g class="moon"><circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="'+S(26)+'" style="fill:var(--moon)" opacity=".92"/></g>';
-  o+='<g class="far"><path d="M0 '+Y(190)+' C'+X(120)+' '+Y(120)+' '+X(220)+' '+Y(110)+' '+X(330)+' '+Y(150)+' C'+X(420)+' '+Y(180)+' '+X(480)+' '+Y(200)+' '+X(560)+' '+Y(210)+' L'+X(560)+' '+H+' L0 '+H+'Z" style="fill:var(--h1)"/><line x1="'+X(190)+'" y1="'+Y(122)+'" x2="'+X(190)+'" y2="'+Y(72)+'" style="stroke:var(--h1)" stroke-width="'+S(4)+'"/><circle cx="'+X(190)+'" cy="'+Y(70)+'" r="'+S(3)+'" fill="#ff5a4a"/></g>';
-  o+='<g class="mid"><path d="M0 '+Y(230)+' C'+X(90)+' '+Y(200)+' '+X(200)+' '+Y(195)+' '+X(300)+' '+Y(215)+' C'+X(380)+' '+Y(230)+' '+X(440)+' '+Y(240)+' '+X(520)+' '+Y(245)+' L'+X(520)+' '+H+' L0 '+H+'Z" style="fill:var(--h2)"/></g>';
-  let x=W*.25,b='';const wg=['','','','',''];
-  while(x<W){const bw=(26+rnd()*34)*k,bh=(40+rnd()*50)*k,y=H-bh;b+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+1).toFixed(1)+'" height="'+bh.toFixed(1)+'"/>';
-    for(let wy=y+8*k;wy<H-8*k;wy+=12*k)for(let wx=x+5*k;wx<x+bw-6*k;wx+=10*k)if(rnd()<.3)wg[Math.floor(rnd()*5)]+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="'+S(4)+'" height="'+S(6)+'"/>';x+=bw}
+  o+='<g class="far"><path d="M0 '+Y(190)+' C'+X(120)+' '+Y(120)+' '+X(220)+' '+Y(110)+' '+X(330)+' '+Y(150)+' C'+X(420)+' '+Y(180)+' '+X(480)+' '+Y(200)+' '+X(560)+' '+Y(210)+' C'+X(650)+' '+Y(220)+' '+X(740)+' '+Y(262)+' '+X(860)+' '+Y(320)+' L0 '+H+'Z" style="fill:var(--h1)"/><line x1="'+X(190)+'" y1="'+Y(122)+'" x2="'+X(190)+'" y2="'+Y(72)+'" style="stroke:var(--h1)" stroke-width="'+S(4)+'"/><circle cx="'+X(190)+'" cy="'+Y(70)+'" r="'+S(3)+'" fill="#ff5a4a"/></g>';
+  o+='<g class="mid"><path d="M0 '+Y(230)+' C'+X(90)+' '+Y(200)+' '+X(200)+' '+Y(195)+' '+X(300)+' '+Y(215)+' C'+X(380)+' '+Y(230)+' '+X(440)+' '+Y(240)+' '+X(520)+' '+Y(245)+' C'+X(600)+' '+Y(252)+' '+X(680)+' '+Y(285)+' '+X(780)+' '+Y(320)+' L0 '+H+'Z" style="fill:var(--h2)"/></g>';
   const kc=W*pos[0],sc=W*pos[1],rc=W*pos[2],dc=W*pos[3];
+  /* lit windows: five groups that switch on one after another; with glow each gets a soft halo */
+  const wg=['','','','',''],wh=['','','','',''];
+  const win=(g,x0,y0,w,h)=>{wg[g]+='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'"/>';
+    if(glow)wh[g]+='<circle cx="'+(x0+w/2).toFixed(1)+'" cy="'+(y0+h/2).toFixed(1)+'" r="'+(Math.max(w,h)*1.6+3*k).toFixed(1)+'" fill="url(#'+id+'w)"/>'};
+  /* building windows that would sit on top of Karlskirche or St. Stephen's are left out */
+  const behind=(wx,wy)=>(wx+4*k>kc-62*k&&wx<kc+62*k&&wy+6*k>H-118*k)||(wx+4*k>sc-108*k&&wx<sc+16*k&&wy+6*k>H-120*k);
+  let x=W*.25,b='';
+  while(x<W){const bw=(26+rnd()*34)*k,bh=(40+rnd()*50)*k,y=H-bh;b+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+1).toFixed(1)+'" height="'+bh.toFixed(1)+'"/>';
+    for(let wy=y+8*k;wy<H-8*k;wy+=12*k)for(let wx=x+5*k;wx<x+bw-6*k;wx+=10*k)if(rnd()<.3){const g=Math.floor(rnd()*5);if(!behind(wx,wy))win(g,wx,wy,4*k,6*k)}x+=bw}
+  /* Karlskirche and St. Stephen's windows, in landmark units: [x offset, top above ground, width, height] */
+  const LW=(cx,list)=>list.forEach(([a,c,w,h],i)=>win((i*3+1)%5,cx+a*k,H-c*k,w*k,h*k));
+  LW(kc,[[-5,24,10,24],[-30,54,5,13],[-20,54,5,13],[15,54,5,13],[25,54,5,13],[-30,32,5,11],[25,32,5,11],[-14,88,4,7],[-2,92,4,7],[10,88,4,7],[-54,96,4,7],[-54,78,4,7],[-54,60,4,7],[-54,42,4,7],[50,96,4,7],[50,78,4,7],[50,60,4,7],[50,42,4,7]]);
+  LW(sc,[[-6,26,12,26],[-96,66,6,26],[-82,66,6,26],[-68,66,6,26],[-54,66,6,26],[-40,66,6,26],[-96,28,6,13],[-68,28,6,13],[-40,28,6,13],[-4,154,8,18],[-4,124,8,15],[-3,96,6,12],[-3,70,6,10]]);
   const P=(cx,pts)=>pts.map(([a,c])=>(cx+a*k).toFixed(1)+' '+(H-c*k).toFixed(1));
   const R=(cx,a,c,w,h)=>'<rect x="'+(cx+a*k).toFixed(1)+'" y="'+(H-c*k).toFixed(1)+'" width="'+S(w)+'" height="'+S(h)+'"/>';
   let lm='';
@@ -573,7 +592,7 @@ const scene=(svg,home)=>{
   const tipY=H-280*k;
   const star=home?'<g class="star" opacity="0"><circle cx="'+sc.toFixed(1)+'" cy="'+(tipY-14*k).toFixed(1)+'" r="'+S(46)+'" fill="url(#'+id+'s)"/><path d="M'+sc.toFixed(1)+' '+(tipY-30*k).toFixed(1)+' L'+(sc+4*k).toFixed(1)+' '+(tipY-18*k).toFixed(1)+' L'+(sc+16*k).toFixed(1)+' '+(tipY-14*k).toFixed(1)+' L'+(sc+4*k).toFixed(1)+' '+(tipY-10*k).toFixed(1)+' L'+sc.toFixed(1)+' '+(tipY+2*k).toFixed(1)+' L'+(sc-4*k).toFixed(1)+' '+(tipY-10*k).toFixed(1)+' L'+(sc-16*k).toFixed(1)+' '+(tipY-14*k).toFixed(1)+' L'+(sc-4*k).toFixed(1)+' '+(tipY-18*k).toFixed(1)+'Z" fill="#fff3c4"/></g>':'';
   const th=[0,.15,.3,.45,.6];
-  o+='<g class="city"><g style="fill:var(--city)">'+b+lm+'</g>'+roof+legs+wheel+wg.map((g,i)=>'<g class="wl" data-t="'+th[i]+'" style="fill:var(--win)" opacity="'+(home?(i?'.12':'.9'):'.85')+'">'+g+'</g>').join('')+star+'</g>';
+  o+='<g class="city"><g style="fill:var(--city)">'+b+lm+'</g>'+roof+legs+wheel+wg.map((g,i)=>'<g class="wl" data-t="'+th[i]+'" style="fill:var(--win)" opacity="'+(home?(i?'.1':'1'):'.85')+'">'+wh[i]+g+'</g>').join('')+star+'</g>';
   const n=Math.min(170,Math.round(W*H/8000));let f='';
   for(let i=0;i<n;i++){const fx=rnd()*W,fy=rnd()*H,r=(.8+rnd()*1.8)*Math.max(.8,Math.min(k,1.3));f+='<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+r.toFixed(1)+'"/><circle cx="'+fx.toFixed(1)+'" cy="'+(fy+H).toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
   o+='<g class="flakes" fill="#fff" opacity=".7" style="--h:'+H+'px">'+f+'</g>';
@@ -595,7 +614,7 @@ const apply=()=>{
   svg.querySelector('.city').setAttribute('transform','translate(0 '+(q*46*k).toFixed(1)+')');
   svg.querySelector('.moon').setAttribute('transform','translate(0 '+(wide?-p*30*k:0).toFixed(1)+')');
   if(!RM.matches)svg.querySelector('.wheel').setAttribute('transform','rotate('+(p*96).toFixed(1)+' '+rc.toFixed(1)+' '+cy.toFixed(1)+')');
-  svg.querySelectorAll('.wl').forEach(g=>g.setAttribute('opacity',p>=+g.dataset.t?'.9':'.12'));
+  svg.querySelectorAll('.wl').forEach(g=>g.setAttribute('opacity',p>=+g.dataset.t?'1':'.1'));
   svg.querySelector('.star').setAttribute('opacity',clamp(p*1.6).toFixed(2));
   if(RM.matches){hello.style.opacity=1;hello.style.transform='none';hello2.style.opacity=0;cue.style.opacity=0;return}
   hello.style.opacity=(1-clamp((p-.32)/.26)).toFixed(3);
@@ -659,7 +678,7 @@ const tick=()=>{
   drawHome();drawSights();
   if(page==='markets'&&isToday())drawMarkets();
 };
-$('big2').textContent=MK.length+' markets, '+SI.length+' sights, '+HK.length+' walks and views';
+$('n-mk').textContent=MK.length;$('n-si').textContent=SI.length;$('n-hk').textContent=HK.length;
 setHH();drawMarkets();drawSights();drawHike();drawHome();route();enter();
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
